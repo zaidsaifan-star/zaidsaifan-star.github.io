@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3-Phase Brushless Motor · Zaid Saifan</title>
+<meta name="description" content="A 12-slot, 14-pole brushless motor designed, 3D-printed, hand-wound and debugged by a team of four, with an interactive model of how it works.">
+<meta property="og:title" content="3-Phase Brushless Motor · Zaid Saifan">
+<meta property="og:description" content="A 12-slot, 14-pole brushless motor designed, 3D-printed, hand-wound and debugged by a team of four, with an interactive model of how it works.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1520'/%3E%3Cpath d='M14 50h12l8-8h16' stroke='%23F08A4B' stroke-width='3' fill='none'/%3E%3Ccircle cx='50' cy='42' r='3.5' fill='%23F08A4B'/%3E%3Ctext x='32' y='34' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23E8EDF4'%3EZS%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#070B12">
+<script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body class="project-page" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+<div class="spotlight" aria-hidden="true"></div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="brand-mark">ZS</span><span class="brand-name">Zaid Saifan</span></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#work" aria-current="page">Projects</a>
+      <a href="../index.html#experience">Experience</a>
+      <a href="../index.html#skills">Skills</a>
+      <a href="../index.html#contact">Contact</a>
+      <span class="nav-ind" aria-hidden="true"></span>
+    </nav>
+    <div class="head-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle light and dark theme">
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+      </button>
+      <a class="btn-sm" href="../assets/Zaid_Saifan_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+<canvas class="hero-canvas" aria-hidden="true"></canvas>
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#work">Projects</a> / 3-Phase BLDC Motor</p>
+  <div class="ds-head">
+    <div>
+      <p class="label label--copper">Western University · Electric Machines · Nov – Dec 2026</p>
+      <h1>3-Phase Brushless Motor, Built From Scratch</h1>
+      <p class="lede">A 12-slot, 14-pole BLDC motor that our team of four designed, 3D-printed, wound by hand and debugged on the bench. It turned under Arduino drive. It would not start on the course's sensorless ESC, and working out why taught me the most.</p>
+    </div>
+    <div class="ds-role"><span class="label">My role</span><b>Design, winding and bench test, in a team of four</b><div style="margin-top:.9rem"><ul class="tags"><li>Motor winding</li><li>Arduino C++</li><li>L298N</li><li>3D printing</li><li>Fault finding</li></ul></div></div>
+  </div>
+</div>
+</section>
+<div class="wrap">
+  <div class="brief">
+    <div><h2>The problem</h2><p>Design a motor for a shared test rig, within 15 V, 3 A, 45 W and an 84 × 84 × 44 mm box, using a small kit of magnets, bearings, shaft and wire.</p></div>
+    <div><h2>What we did</h2><p>Sized it from the design equations, printed two complete versions, wound 12 coils of 20 turns, and tested it one fault at a time.</p></div>
+    <div><h2>How it ended</h2><p>Four faults found and dealt with, and the rotor turning on the bench. The ESC could not start it, because a plastic stator carries too little magnetic flux.</p></div>
+  </div>
+  <div class="ds-body" style="padding-top:clamp(2.5rem,5vw,3.5rem)">
+    <article class="prose">
+<section><h2>See how it works</h2>
+<p>Twelve coils sit on the fixed outer ring and 14 magnets sit on the rotor inside it. The three phases are driven by sine waves a third of a cycle apart, which makes a magnetic field that rotates. The magnets chase it. With seven pole pairs, the field makes seven electrical turns for every turn of the shaft.</p>
+<div class="demo" data-demo="motor">
+  <div class="demo-head"><h3>Run the motor</h3><div><button class="demo-btn demo-play" type="button">Pause</button></div></div>
+  <div class="demo-body">
+    <div class="row-ctrls"><span>Show winding</span><div class="seg motor-phase" role="group" aria-label="Highlight a phase"><button type="button" class="is-on" value="all">All</button><button type="button" value="A">Phase A</button><button type="button" value="B">Phase B</button><button type="button" value="C">Phase C</button></div></div>
+    <div class="motor-grid">
+      <div class="motor-stage"></div>
+      <div class="motor-side">
+        <canvas class="motor-field" aria-label="Stator field vector and rotor angle"></canvas>
+        <p>Orange: stator field. Dashed: rotor.</p>
+        <canvas class="motor-scope" aria-label="Current in phases A, B and C over time"></canvas>
+        <p>Phase currents A, B and C over two electrical turns.</p>
+      </div>
+    </div>
+    <p class="motor-status" role="status"></p>
+    <div class="reads"><div><span>Field speed</span><b data-r="rpm">0 rpm</b></div><div><span>Rotor speed</span><b data-r="rot">0 rpm</b></div><div><span>Electrical frequency</span><b data-r="hz">0 Hz</b></div></div>
+    <div class="ctrls">
+      <label class="ctrl"><span>Commanded speed <output for="m-rpm"></output></span><input id="m-rpm" name="rpm" type="range" min="0" max="120" value="30" data-fmt="{} rpm"></label>
+      <label class="ctrl"><span>Drive strength <output for="m-drive"></output></span><input id="m-drive" name="drive" type="range" min="5" max="100" value="100" data-fmt="{}%"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="reverse"> Reverse phase A, one of the faults we had</label>
+  </div>
+  <p class="demo-foot">Try 120 rpm at 30% drive: the rotor loses the field, as ours did when it was pushed too fast. Reversing phase A sends this model backwards. Our real rotor only rocked. This is a simplified model that uses our real winding table. It is not measured data.</p>
+</div></section>
+
+<section><h2>Sizing the motor</h2>
+<p>We chose 12 V, 2.5 A and 2000 rpm, which draws 30 W and leaves a third of the power limit spare. The rest follows from there: 30 W at 209 rad/s is 0.143 N·m of torque, and that torque sets how many turns each tooth needs.</p>
+<div class="demo" data-demo="motor-calc">
+  <div class="demo-head"><h3>Try the design equations</h3><div><button class="demo-btn demo-reset" type="button">Our design point</button></div></div>
+  <div class="demo-body">
+    <div class="ctrls">
+      <label class="ctrl"><span>Supply voltage <output for="c-v"></output></span><input id="c-v" name="v" type="range" min="6" max="15" step="0.5" value="12" data-fmt="{} V"></label>
+      <label class="ctrl"><span>Current <output for="c-i"></output></span><input id="c-i" name="i" type="range" min="0.5" max="3" step="0.1" value="2.5" data-fmt="{} A"></label>
+      <label class="ctrl"><span>Rated speed <output for="c-n"></output></span><input id="c-n" name="n" type="range" min="500" max="4000" step="100" value="2000" data-fmt="{} rpm"></label>
+    </div>
+    <div class="reads"><div><span>Input power</span><b data-c="p"></b></div><div><span>Shaft speed</span><b data-c="w"></b></div><div><span>Torque needed</span><b data-c="t"></b></div><div><span>Back-EMF constant, V·s/rad</span><b data-c="k"></b></div><div><span>Electrical frequency</span><b data-c="f"></b></div><div><span>Turns per tooth</span><b data-c="turns"></b></div></div>
+    <p class="calc-verdict" role="status"></p>
+  </div>
+  <p class="demo-foot">Fixed inputs: N35 magnets (1.20 T, 4.5 mm thick), 21 mm stack, 24 mm bore radius, 0.735 T air-gap flux density. These equations assume an iron stator and full magnet coverage.</p>
+</div>
+<p>The equations asked for about 10 turns. We wound <strong>20</strong>, because our stator is plastic and each magnet covers only about a third of its pole. We knew the real flux would be lower than the formula says. We underestimated by how much.</p></section>
+
+<section><h2>Choices that shaped it</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Choice</th><th>What we picked</th><th>Why</th></tr></thead><tbody>
+<tr><th>Slots and poles</th><td>12 teeth, 14 magnets</td><td>84 cogging steps per turn and a 0.933 winding factor, against 36 and 0.866 for 9 slots and 12 poles</td></tr>
+<tr><th>Winding</th><td>DLRK, a coil on every tooth</td><td>The single-layer version needs twice the turns on half the teeth, which would not fit the narrow slots</td></tr>
+<tr><th>Connection</th><td>Wye (star)</td><td>Lower phase current than delta, no circulating current, and only three leads</td></tr>
+<tr><th>Wire</th><td>0.42 mm enamelled copper</td><td>About 3.5 times less resistance than the other wire in the kit</td></tr>
+<tr><th>Bearings and shaft</th><td>693ZZ, 3 mm D-shaft</td><td>Kit parts. The flat on the shaft stops the rotor slipping</td></tr>
+</tbody></table></div></section>
+
+<section><h2>Six versions, two real motors</h2>
+<p>The parts were modelled in CadQuery, a Python CAD library, so a caliper measurement could change one number and regenerate everything. A small printed coupon tested each press fit before we committed to a full print.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Version</th><th>What changed</th><th>What it still got wrong</th></tr></thead><tbody>
+<tr><th>v1</th><td>First outrunner, round shaft</td><td>Assumed sizes, and nothing locked the shaft</td></tr>
+<tr><th>v2</th><td>80 mm rotor, D-shaped bore, shaft collar</td><td>Magnet size still assumed, fits untested</td></tr>
+<tr><th>v3</th><td>Matched to the real base plate</td><td>Magnets and fits still unmeasured</td></tr>
+<tr><th>v4</th><td>Magnets measured: 4.5 × 4.5 × 19 mm, not 5 × 5 × 20</td><td>Alignment pins too fine to print</td></tr>
+<tr><th>v5</th><td>Printable pins. <strong>Built, and it spun</strong></td><td>An outrunner, but the rig needs an inrunner</td></tr>
+<tr><th>v6</th><td>Inrunner: magnets inside, coils outside. <strong>Built</strong></td><td>Final design, 71.2 mm across and 32.8 mm tall</td></tr>
+</tbody></table></div>
+<figure class="figure"><button class="zoom" type="button" aria-label="Open the v5 outrunner figure full size"><div class="media paper"><img src="../assets/img/motor-outrunner-cad.webp" width="1600" height="518" alt="CAD views of the v5 outrunner: glued stator, rotor cup with 14 magnets, and the assembled motor" loading="lazy"></div></button><figcaption><b>v5</b><span>The outrunner. The magnets sit in a cup that spins around the coils.</span></figcaption></figure>
+<figure class="figure"><button class="zoom" type="button" aria-label="Open the v6 inrunner figure full size"><div class="media paper"><img src="../assets/img/motor-inrunner-section.webp" width="1600" height="817" alt="Top and side sections of the v6 inrunner on its 84 mm base, showing 12 teeth, 14 magnets and the shaft between two bearings" loading="lazy"></div></button><figcaption><b>v6</b><span>The inrunner, cut from above and from the side. The rotor clears the teeth by 0.8 mm.</span></figcaption></figure></section>
+
+<section><h2>Winding and assembly</h2>
+<p>Each phase is one unbroken wire through four teeth, reversing direction between them. Get one coil backwards and it fights the others, so the order below matters more than anything else in the build. My teammate Abdelrahman wrote the illustrated build guides we worked from.</p>
+<div class="table-wrap"><table class="data"><thead><tr><th>Phase</th><th>Teeth, in order</th><th>Direction</th></tr></thead><tbody>
+<tr><th>A</th><td>1, 2, 7, 8</td><td>CW, CCW, CCW, CW</td></tr><tr><th>B</th><td>3, 4, 9, 10</td><td>CCW, CW, CW, CCW</td></tr><tr><th>C</th><td>5, 6, 11, 12</td><td>CW, CCW, CCW, CW</td></tr></tbody></table></div>
+<ol>
+<li>Wind all 12 teeth on the bare ring, 20 turns each, with every lead coming out of the bottom.</li>
+<li>Scrape the wire ends to bare copper, join the three finish ends as the star point, and check the resistance of each pair of leads.</li>
+<li>Press a bearing into each end cap and glue the wound ring into the bottom cap.</li>
+<li>Mark every magnet with a tester magnet, then glue them in with alternating poles.</li>
+<li>Press in the shaft, add the spacer washer, close the top cap and spin it by hand.</li></ol>
+<figure class="figure"><button class="zoom" type="button" aria-label="Open the rotor assembly figure full size"><div class="media paper"><img src="../assets/img/motor-build-rotor.webp" width="1600" height="495" alt="Build guide steps 9 to 11: marking magnet poles with a tester, placing 14 alternating magnets in the rotor, pressing in the shaft" loading="lazy"></div></button><figcaption><b>Guide</b><span>Rotor steps from the outrunner build guide: mark the poles, alternate the magnets, press the shaft.</span></figcaption></figure></section>
+
+<section><h2>Four faults, one at a time</h2>
+<p>It did not turn on the first try. Each test was built to rule out one thing.</p>
+<div class="tabs" data-tabs>
+  <div class="tab-list" role="tablist" aria-label="Faults"><button type="button" role="tab" id="t1" aria-controls="f1">1. No current</button><button type="button" role="tab" id="t2" aria-controls="f2">2. Rocking</button><button type="button" role="tab" id="t3" aria-controls="f3">3. Dead outputs</button><button type="button" role="tab" id="t4" aria-controls="f4">4. Sticking point</button></div>
+  <div class="tab-panel" role="tabpanel" id="f1" aria-labelledby="t1"><h3>Enamel on the wire ends</h3><dl><div><dt>Symptom</dt><dd>The supply showed almost no current and nothing moved.</dd></div><div><dt>Test</dt><dd>We checked the driver, then put 2 V straight across each pair of leads.</dd></div><div><dt>Cause</dt><dd>Magnet wire is coated. The screw terminals were clamping onto insulation.</dd></div><div><dt>Fix</dt><dd>Burn and scrape every end to shiny copper and add pigtails. Each pair then drew about 2 A and locked the rotor.</dd></div></dl></div>
+  <div class="tab-panel" role="tabpanel" id="f2" aria-labelledby="t2"><h3>A phase wired backwards</h3><dl><div><dt>Symptom</dt><dd>The v5 rotor rocked back and forth instead of stepping round.</dd></div><div><dt>Test</dt><dd>Reverse one phase at a time. With the original wiring, that is four combinations, and they cover every case.</dd></div><div><dt>Cause</dt><dd>Phase A was reversed, so its field opposed the other two.</dd></div><div><dt>Fix</dt><dd>Swap its start and end leads. The rotor moved mostly forward and noticeably harder. A small twitch remained, so one coil inside a phase may still be reversed.</dd></div></dl></div>
+  <div class="tab-panel" role="tabpanel" id="f3" aria-labelledby="t3"><h3>Driver logic with no power</h3><dl><div><dt>Symptom</dt><dd>No motion, even stepping once a second with the outputs fully on.</dd></div><div><dt>Test</dt><dd>Take PWM out of the picture and check each driver output against what the code expected.</dd></div><div><dt>Cause</dt><dd>This L298N board had no 5 V jumper, so its logic side was never powered.</dd></div><div><dt>Fix</dt><dd>One wire from the Arduino's 5 V pin to the driver's 5 V terminal.</dd></div></dl></div>
+  <div class="tab-panel" role="tabpanel" id="f4" aria-labelledby="t4"><h3>A cracked magnet</h3><dl><div><dt>Symptom</dt><dd>The rotor now moved, but always stuck at the same angle.</dd></div><div><dt>Test</dt><dd>Repeat the stepping test with the driver fixed, then inspect the rotor at the angle where it stops.</dd></div><div><dt>Cause</dt><dd>One magnet had cracked, weakening the rotor's field at that spot.</dd></div><div><dt>Result</dt><dd>With full drive and a slow ramp the rotor carried through it. It ran smoothest at moderate speed and was jerky when very slow.</dd></div></dl></div>
+</div></section>
+
+<section><h2>The drive that worked</h2>
+<p>An Arduino Uno makes three sine-weighted PWM signals at 3.9 kHz, 120° apart, and an L298N switches the phases. It is open-loop, so it never needs to sense the rotor. Adding a third harmonic flattens the peaks of each sine, which fits about 15% more voltage through the same driver. The extra part cancels between phases.</p>
+<figure class="code-block"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-name">G27_L298N_Sine.ino (excerpt)</span><span class="code-actions"><button class="code-btn code-copy" type="button">Copy</button></span></div><div class="code-body"><pre><code class="lang-cpp">// sine + 1/6 third harmonic: ~15% more voltage reaches the coils
+for (int i = 0; i &lt; 256; i++) {
+  float x = 2.0 * PI * i / 256.0;
+  sineTable[i] = round(127.0 * (sin(x) + sin(3.0 * x) / 6.0) / 0.866);
+}
+
+// three waves 120 degrees apart (85 and 171 out of 256)
+void writePhases(uint8_t i) {
+  OCR1A = 128 + (sineTable[i] * amp) / 128;                  // D9  -&gt; S1
+  OCR1B = 128 + (sineTable[(uint8_t)(i + 85)] * amp) / 128;  // D10 -&gt; S2
+  OCR2A = 128 + (sineTable[(uint8_t)(i + 171)] * amp) / 128; // D11 -&gt; S3
+}</code></pre></div><button class="code-more" type="button" aria-expanded="false">Show full code</button><figcaption><b>Code</b><span>From our team's final bench-test sketch. Speed ramps at 8 rpm per second so the rotor can keep up.</span></figcaption></figure></section>
+
+<section><h2>What it did and didn't do</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th>Goal</th><th>Result</th><th>What we saw</th></tr></thead><tbody>
+<tr><th>Fit the envelope</th><td><span class="mark">Met</span></td><td>71.2 × 32.8 mm in an 84 × 84 × 44 mm box</td></tr>
+<tr><th>Three good windings</th><td><span class="mark">Met</span></td><td>About 2 A per pair at 2 V, and the rotor locks each time</td></tr>
+<tr><th>Turn under electronic drive</th><td><span class="mark">Met</span></td><td>Followed an open-loop field on the bench</td></tr>
+<tr><th>Start on the course ESC</th><td><span class="mark mark--no">Not met</span></td><td>It would not start, so there is no rig data</td></tr>
+<tr><th>0.143 N·m and 2000 rpm</th><td><span class="mark mark--no">Not met</span></td><td>Speed not reached, torque not measured</td></tr>
+<tr><th>1.1 Ω between leads</th><td><span class="mark mark--no">Off target</span></td><td>Measured 4 to 5 Ω. Joints and lead length are the likely cause, not confirmed</td></tr>
+</tbody></table></div>
+<p><strong>Why the ESC failed.</strong> A sensorless ESC finds the rotor by listening for the voltage it generates in the idle phase. Our stator has no iron to guide the magnets' flux through the coils, so that voltage is tiny and the ESC has nothing to lock on to. Moving from outrunner to inrunner also cut the air-gap radius from 32.5 to 24 mm, which made a weak signal weaker.</p></section>
+
+<section><h2>What I would change</h2>
+<ul><li><strong>Put iron in the teeth.</strong> Steel pins or laminations, and a steel ring behind the magnets, would help more than anything else.</li>
+<li><strong>Test on the real drive early.</strong> We only ran our own bench drive before demo day, and the rig works on a different principle.</li>
+<li><strong>Measure back-EMF directly.</strong> Spin the shaft with a drill, read the voltage, and compare it with the 0.0573 V·s/rad we designed for.</li>
+<li><strong>Use Hall sensors</strong>, so starting doesn't depend on back-EMF at all.</li></ul></section>
+    </article>
+    <aside class="ds-aside">
+      <div class="spec"><h2>Key specifications</h2><dl><div class="row"><dt>Type</dt><dd>Radial-flux inrunner BLDC, 3-phase</dd></div><div class="row"><dt>Slots, poles</dt><dd>12 slots, 14 poles</dd></div><div class="row"><dt>Winding</dt><dd>DLRK, 20 turns per tooth, wye</dd></div><div class="row"><dt>Rated for</dt><dd>12 V, 2.5 A, 30 W, 2000 rpm (design values)</dd></div><div class="row"><dt>Magnets</dt><dd>14 × N35, 4.5 × 4.5 × 19 mm</dd></div><div class="row"><dt>Size</dt><dd>71.2 mm × 32.8 mm</dd></div><div class="row"><dt>Printed in</dt><dd>PLA, Bambu Lab H2D</dd></div><div class="row"><dt>Bench drive</dt><dd>Arduino Uno + L298N</dd></div><div class="row"><dt>Team</dt><dd>Four students</dd></div></dl></div>
+      <a class="btn btn--ghost" href="../assets/Zaid_Saifan_Resume.pdf" target="_blank" rel="noopener" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>View my résumé</a>
+    </aside>
+  </div>
+  <nav class="pager" aria-label="More projects">
+    <a href="golf-cart-power-and-throttle.html"><span class="label">← Previous project</span><b>Golf Cart Power &amp; Throttle</b></a>
+    <a class="next" href="analog-function-generator.html"><span class="label">Next project →</span><b>Analog Function Generator</b></a>
+  </nav>
+</div>
+</main>
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card" data-reveal>
+      <div class="contact-grid">
+        <div>
+          
+          <h2>Let's build <span class="grad">something.</span></h2>
+          <p class="lead">I'm looking for 12–16 month co-op and internship terms starting May 2027 in power and electrical design, controls, robotics, embedded systems or hardware test.</p>
+          <div class="btns">
+            <a class="btn magnetic" href="mailto:zaid.saifan06@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+            <a class="btn btn--ghost magnetic" href="https://www.linkedin.com/in/zaid-saifan-0b369b356" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg>LinkedIn</a>
+          </div>
+        </div>
+        <ul class="contact-list">
+          <li><span class="label">Email</span><span><a href="mailto:zaid.saifan06@gmail.com">zaid.saifan06@gmail.com</a><button class="copy" type="button" data-copy="zaid.saifan06@gmail.com">Copy</button></span></li>
+          <li><span class="label">Phone</span><span><a href="tel:+19056171304">(905) 617-1304</a></span></li>
+          <li><span class="label">LinkedIn</span><span><a href="https://www.linkedin.com/in/zaid-saifan-0b369b356" target="_blank" rel="noopener">linkedin.com/in/zaid-saifan</a></span></li>
+          <li><span class="label">Résumé</span><span><a href="../assets/Zaid_Saifan_Resume.pdf" target="_blank" rel="noopener">Zaid_Saifan_Resume.pdf</a></span></li>
+          <li><span class="label">Based in</span><span>London, Ontario</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
+  <div class="wrap"><span>© <span id="year">2026</span> Zaid Saifan · Electrical Engineering, Western University</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="100"/><path d="M24 31V17M18 23l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/demos.js"></script>
+</body>
+</html>

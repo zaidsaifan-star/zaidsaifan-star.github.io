@@ -282,7 +282,7 @@
   });
 
   /* ---------- Reveal on scroll (auto-tags project-page blocks too) ---------- */
-  $$('.ds-head > *, .ds-hero, .prose > section, .prose > .note, .spec, .ds-aside > .btn, .pager a, .result, .gallery .figure, .videos .figure')
+  $$('.ds-head > *, .ds-hero, .prose > section, .prose > .note, .spec, .ds-aside > .btn, .pager a, .result, .gallery .figure, .videos .figure, .brief > div')
     .forEach(function (el) { if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', ''); });
   var revealEls = $$('[data-reveal]');
   revealEls.forEach(function (el) {
@@ -373,29 +373,42 @@
     });
   }
 
-  /* ---------- Project filters ---------- */
-  var filterBtns = $$('.filters button');
-  var grid = $('.projects');
+  /* ---------- Project filters and card/table view ---------- */
+  var filterBtns = $$(".filters button[data-filter]");
+  var groups = $$(".proj-group");
+  function hasCat(el, f) { return f === "all" || (el.getAttribute("data-cat") || "").split(" ").indexOf(f) > -1; }
   filterBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = btn.getAttribute('data-filter');
-      filterBtns.forEach(function (b) { b.classList.toggle('is-on', b === btn); b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      grid.classList.toggle('is-filtered', f !== 'all');
+    var f = btn.getAttribute("data-filter");
+    $("span", btn).textContent = $$(".proj").filter(function (c) { return hasCat(c, f); }).length;
+    btn.setAttribute("aria-pressed", btn.classList.contains("is-on") ? "true" : "false");
+    btn.addEventListener("click", function () {
       var n = 0;
-      $$('.proj', grid).forEach(function (card) {
-        var show = f === 'all' || (card.getAttribute('data-cat') || '').split(' ').indexOf(f) > -1;
-        card.classList.toggle('is-hidden', !show);
-        card.classList.remove('is-entering');
-        if (show) {
-          card.classList.add('is-in');
+      filterBtns.forEach(function (b) { b.classList.toggle("is-on", b === btn); b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      groups.forEach(function (g) {
+        var any = false;
+        $$(".proj", g).forEach(function (card) {
+          var show = hasCat(card, f);
+          card.classList.toggle("is-hidden", !show);
+          card.classList.remove("is-entering");
+          if (!show) return;
+          any = true;
+          card.classList.add("is-in");
           void card.offsetWidth;
-          card.style.animationDelay = (n++ * 0.06) + 's';
-          card.classList.add('is-entering');
-        }
+          card.style.animationDelay = (n++ * 0.06) + "s";
+          card.classList.add("is-entering");
+        });
+        g.hidden = !any;
       });
+      $$(".compare tbody tr").forEach(function (r) { r.hidden = !hasCat(r, f); });
     });
   });
-  filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.classList.contains('is-on') ? 'true' : 'false'); });
+  var viewBtns = $$(".view-toggle button");
+  viewBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      viewBtns.forEach(function (b) { b.classList.toggle("is-on", b === btn); b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      $("#work").classList.toggle("is-table", btn.value === "table");
+    });
+  });
 
   /* ---------- Copy-to-clipboard ---------- */
   $$('[data-copy]').forEach(function (btn) {
@@ -417,21 +430,23 @@
   /* ---------- Code listings: Python highlighting, line numbers, copy, expand ---------- */
   var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
   var PY = /(#[^\n]*)|([fbrFBR]?(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'))|\b(import|from|as|try|except|finally|while|for|in|if|elif|else|not|and|or|is|def|return|class|with|break|continue|pass|True|False|None)\b|\b(print|exit|abs|max|min|int|float|str|len|range|Exception|KeyboardInterrupt)\b|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/g;
-  function highlightPy(src) {
+  var CPP = /(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*")|\b(for|while|if|else|return|void|const|int|float|uint8_t|int8_t|bool|unsigned|long|true|false)\b|\b(OCR1A|OCR1B|OCR2A|PI|round|sin|constrain|min|max)\b|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)(?=\()/g;
+  function highlightPy(src) { return highlight(src, PY); }
+  function highlight(src, RE) {
     var out = '', last = 0, m;
-    PY.lastIndex = 0;
-    while ((m = PY.exec(src))) {
+    RE.lastIndex = 0;
+    while ((m = RE.exec(src))) {
       out += esc(src.slice(last, m.index));
       var cls = m[1] ? 'c' : m[2] ? 's' : m[3] ? 'k' : m[4] ? 'b' : m[5] ? 'n' : 'f';
       out += '<span class="tok-' + cls + '">' + esc(m[0]) + '</span>';
-      last = PY.lastIndex;
+      last = RE.lastIndex;
     }
     return out + esc(src.slice(last));
   }
   $$('.code-block').forEach(function (block) {
     var code = block.querySelector('code');
     var raw = code.textContent.replace(/\n$/, '');
-    var html = code.classList.contains('lang-py') ? highlightPy(raw) : esc(raw);
+    var html = code.classList.contains('lang-py') ? highlightPy(raw) : code.classList.contains('lang-cpp') ? highlight(raw, CPP) : esc(raw);
     code.innerHTML = html.split('\n').map(function (l) { return '<span class="line">' + (l || ' ') + '</span>'; }).join('');
 
     var copyBtn = block.querySelector('.code-copy');

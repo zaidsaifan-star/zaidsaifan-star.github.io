@@ -57,25 +57,51 @@
 </div>
 </section>
 <div class="wrap">
+  <div class="brief">
+    <div><h2>The problem</h2><p>Hospital staff spend time walking supplies between departments, and the cargo must only reach the right person.</p></div>
+    <div><h2>What I did</h2><p>Designed the electrical architecture and a custom Arduino shield, soldered it, and brought five sensors and four actuator systems into one control loop.</p></div>
+    <div><h2>How it ended</h2><p>It passed every integration test, ran 45 minutes on one battery, and stopped within 20 cm of an obstacle.</p></div>
+  </div>
   <figure class="figure ds-hero"><button class="zoom" type="button" aria-label="Open image full size"><div class="media dark"><img src="../assets/img/hospital-pcb-3d.webp" alt="3D render of the custom shield in Altium. Every header is labelled on the silkscreen." loading="eager"></div></button><figcaption><b>Fig. 0</b><span>3D render of the custom shield in Altium. Every header is labelled on the silkscreen.</span></figcaption></figure>
   <div class="ds-body">
     <article class="prose">
-<section><h2><small>Brief</small>The problem</h2><p>Hospitals move medication, samples and supplies between departments all day. The work is repetitive and time-sensitive, and it carries a chain-of-custody requirement: the cargo can only go to the right person.</p>
+<section><h2>The problem</h2><p>Hospitals move medication, samples and supplies between departments all day. The work is repetitive and time-sensitive, and it carries a chain-of-custody requirement: the cargo can only go to the right person.</p>
 <p>Our brief was a vehicle that drives a corridor on its own, refuses to run into anything, and will not release its cargo without authorization.</p></section>
-<section><h2><small>PCB design</small>Off the breadboard, onto a custom shield</h2><p>I designed the electrical architecture as a single-layer <strong>Altium PCB shield</strong> that stacks directly onto an Arduino Uno. Every subsystem gets its own labelled header: 5 V power, RFID, ultrasonic, motor driver, Bluetooth, temperature sensor, servo and LCD, plus an onboard push button with a 10 kΩ pull-down.</p>
-<p>Labelling every connector on the silkscreen meant the harness could only go together one way, which removed a whole class of wiring mistakes during integration.</p></section>
-<section><h2><small>Power</small>Two rails from one battery</h2><ul>
+<section><h2>Off the breadboard, onto a custom shield</h2><p>I designed the electrical architecture as a single-layer <strong>Altium PCB shield</strong> that stacks directly onto an Arduino Uno. Every subsystem gets its own labelled header: 5 V power, RFID, ultrasonic, motor driver, Bluetooth, temperature sensor, servo and LCD, plus an onboard push button with a 10 kΩ pull-down.</p>
+<p>Labelling every connector on the silkscreen meant the harness could only go together one way, which removed a whole class of wiring mistakes during integration.</p>
+<p>A shield also makes the robot repeatable. On a breadboard, one loose jumper looks exactly like a software bug. With the connections fixed in copper, a fault is either in a cable or in the code, and a multimeter can tell you which.</p></section>
+<section><h2>Two rails from one battery</h2><ul>
 <li>One <strong>11.1 V LiPo</strong> feeds two buck converters: a <strong>5.1 V logic rail</strong> and a <strong>7.9 V motor rail</strong>.</li>
 <li>Keeping the rails separate holds motor switching noise off the sensors and the I²C bus.</li>
+<li>Motors pull a surge of current when they start. On a shared rail that surge can dip the supply far enough to reset an Arduino, which is why the split matters.</li>
 <li>Stable ultrasonic readings are what made the obstacle stop safe to rely on.</li></ul></section>
-<section><h2><small>Control loop</small>Sensing and actuation</h2><p>Five sensors and four actuator systems run in one microcontroller control loop:</p>
+<section><h2>Sensing and actuation</h2><p>Five sensors and four actuator systems run in one microcontroller control loop:</p>
 <ul>
 <li><strong>HC-SR04 ultrasonic</strong> measures range ahead and stops the robot inside 20 cm.</li>
 <li><strong>RC522 RFID</strong> reader unlocks the cargo compartment only for an authorized tag.</li>
 <li><strong>HC-05 Bluetooth</strong> carries commands and telemetry.</li>
 <li><strong>DHT11</strong> logs temperature and humidity inside the cargo box in transit.</li>
-<li>A <strong>16×2 LCD</strong> shows status, two DC motors run through an <strong>L298N</strong>, and a <strong>servo</strong> drives the latch.</li></ul></section>
-<section><h2><small>Remote control</small>Driving it from a PS5 controller</h2><p>A Python script on a laptop reads a PS5 controller with <strong>pygame</strong> and streams drive commands to the robot over the <strong>HC-05 Bluetooth</strong> link using <strong>pyserial</strong> at 9600 baud.</p>
+<li>A <strong>16×2 LCD</strong> shows status, two DC motors run through an <strong>L298N</strong>, and a <strong>servo</strong> drives the latch.</li></ul>
+<div class="demo" data-demo="robot">
+  <div class="demo-head"><h3>Try the two safety rules</h3></div>
+  <div class="demo-body">
+    <svg class="robot-svg" viewBox="0 0 600 200" role="img" aria-label="Side view of the robot measuring the distance to a wall ahead">
+      <line class="rb-floor" x1="0" y1="164" x2="600" y2="164"/>
+      <path class="rb-beam"/><g class="rb-wall"><rect x="0" y="40" width="26" height="124"/></g>
+      <line class="rb-limit" x1="268" y1="34" x2="268" y2="164"/><text class="rb-lt" x="268" y="26">20 cm limit</text>
+      <rect class="rb-cargo" x="58" y="52" width="86" height="40" rx="3"/><rect class="rb-lid" x="56" y="44" width="90" height="8" rx="2"/>
+      <rect class="rb-body" x="36" y="92" width="154" height="42" rx="8"/><circle cx="184" cy="92" r="5" fill="var(--mask)"/>
+      <g><circle class="rb-wheel" cx="72" cy="146" r="17"/><circle class="rb-wheel" cx="156" cy="146" r="17"/><path class="rb-spoke" data-x="72" transform="translate(72 146)" d="M-14 0H14M0 -14V14"/><path class="rb-spoke" data-x="156" transform="translate(156 146)" d="M-14 0H14M0 -14V14"/></g>
+      <path class="rb-dim"/><text class="rb-cm" y="190"></text>
+    </svg>
+    <div class="ctrls"><label class="ctrl"><span>Distance ahead <output for="r-d"></output></span><input id="r-d" name="dist" type="range" min="5" max="100" value="70" data-fmt="{} cm"></label></div>
+    <div class="robot-row"><div class="lcd" aria-live="polite"><span></span><span></span></div><div class="rfid"><button class="demo-btn" type="button" value="ok">Tap authorized card</button><button class="demo-btn" type="button" value="no">Tap unknown card</button></div></div>
+    <div class="reads"><div><span>Drive motors</span><b data-c="motors"></b></div><div><span>Cargo latch</span><b data-c="latch"></b></div></div>
+  </div>
+  <p class="demo-foot">The 20 cm stop and the RFID lock are the robot's real rules. The LCD wording and the re-lock delay here are for illustration.</p>
+</div>
+</section>
+<section><h2>Driving it from a PS5 controller</h2><p>A Python script on a laptop reads a PS5 controller with <strong>pygame</strong> and streams drive commands to the robot over the <strong>HC-05 Bluetooth</strong> link using <strong>pyserial</strong> at 9600 baud.</p>
 <ul>
 <li><strong>R2</strong> is the throttle, <strong>L2</strong> brakes and reverses, and the left stick steers, with a 10% deadzone so the robot holds a straight line.</li>
 <li>Throttle and steering are mixed into separate left and right motor commands from −255 to 255, sent as a <code>left,right</code> line. The controller is polled every 20 ms, and a command is only sent when it changes, which keeps the Bluetooth link quiet.</li>
@@ -182,9 +208,9 @@ except KeyboardInterrupt:
     bt.close()
     pygame.quit()</code></pre></div><button class="code-more" type="button" aria-expanded="false">Show full code</button><figcaption><b>Code</b><span>Laptop-side controller script: PS5 input → left/right motor commands over Bluetooth serial, with an autopilot toggle on ✕.</span></figcaption></figure>
 </section>
-<section><h2><small>Integration</small>Build and debug</h2><p>I specified the components, drew the schematics and kept the full bill of materials. I then hand-soldered and assembled the shield, and used a multimeter to trace each wiring and integration fault back to its root cause until every subsystem test passed.</p></section>
-<section><h2><small>Validation</small>Results</h2><div class="results"><div class="result"><b>45 min</b><span>continuous runtime on one 11.1 V LiPo</span></div><div class="result"><b>100%</b><span>integration tests passed</span></div><div class="result"><b>< 20 cm</b><span>verified obstacle-stop distance</span></div></div></section>
-<section><h2><small>Figures</small>Board, wiring and build</h2><p style="color:var(--muted)">Select any figure to open it full size.</p><div class="gallery"><figure class="figure"><button class="zoom" type="button" aria-label="Open figure 1 full size"><div class="media dark"><img src="../assets/img/hospital-pcb-layout.webp" alt="Altium PCB layout: top copper, pads and silkscreen labels for each subsystem header" loading="lazy"></div></button><figcaption><b>Fig. 1</b><span>Altium PCB layout: top copper, pads and silkscreen labels for each subsystem header</span></figcaption></figure><figure class="figure"><button class="zoom" type="button" aria-label="Open figure 2 full size"><div class="media dark"><img src="../assets/img/hospital-pcb-3d.webp" alt="3D render of the shield with the push button, 10 kΩ resistor and headers populated" loading="lazy"></div></button><figcaption><b>Fig. 2</b><span>3D render of the shield with the push button, 10 kΩ resistor and headers populated</span></figcaption></figure><figure class="figure"><button class="zoom" type="button" aria-label="Open figure 3 full size"><div class="media dark"><img src="../assets/img/hospital-wiring.webp" alt="Full system wiring plan: Arduino Uno, sensors, RFID, LCD, L298N, buck converters and LiPo" loading="lazy"></div></button><figcaption><b>Fig. 3</b><span>Full system wiring plan: Arduino Uno, sensors, RFID, LCD, L298N, buck converters and LiPo</span></figcaption></figure><figure class="figure"><button class="zoom" type="button" aria-label="Open figure 4 full size"><div class="media dark"><img src="../assets/img/hospital-robot.webp" alt="The assembled robot, with the shield wired to every subsystem" loading="lazy"></div></button><figcaption><b>Fig. 4</b><span>The assembled robot, with the shield wired to every subsystem</span></figcaption></figure></div></section>
+<section><h2>Build and debug</h2><p>I specified the components, drew the schematics and kept the full bill of materials. I then hand-soldered and assembled the shield, and used a multimeter to trace each wiring and integration fault back to its root cause until every subsystem test passed.</p></section>
+<section><h2>Results</h2><div class="results"><div class="result"><b>45 min</b><span>continuous runtime on one 11.1 V LiPo</span></div><div class="result"><b>100%</b><span>integration tests passed</span></div><div class="result"><b>&lt; 20 cm</b><span>verified obstacle-stop distance</span></div></div></section>
+<section><h2>Board, wiring and build</h2><p style="color:var(--muted)">Select any figure to open it full size.</p><div class="gallery"><figure class="figure"><button class="zoom" type="button" aria-label="Open figure 1 full size"><div class="media dark"><img src="../assets/img/hospital-pcb-layout.webp" alt="Altium PCB layout: top copper, pads and silkscreen labels for each subsystem header" loading="lazy"></div></button><figcaption><b>Fig. 1</b><span>Altium PCB layout: top copper, pads and silkscreen labels for each subsystem header</span></figcaption></figure><figure class="figure"><button class="zoom" type="button" aria-label="Open figure 2 full size"><div class="media dark"><img src="../assets/img/hospital-pcb-3d.webp" alt="3D render of the shield with the push button, 10 kΩ resistor and headers populated" loading="lazy"></div></button><figcaption><b>Fig. 2</b><span>3D render of the shield with the push button, 10 kΩ resistor and headers populated</span></figcaption></figure><figure class="figure"><button class="zoom" type="button" aria-label="Open figure 3 full size"><div class="media dark"><img src="../assets/img/hospital-wiring.webp" alt="Full system wiring plan: Arduino Uno, sensors, RFID, LCD, L298N, buck converters and LiPo" loading="lazy"></div></button><figcaption><b>Fig. 3</b><span>Full system wiring plan: Arduino Uno, sensors, RFID, LCD, L298N, buck converters and LiPo</span></figcaption></figure><figure class="figure"><button class="zoom" type="button" aria-label="Open figure 4 full size"><div class="media dark"><img src="../assets/img/hospital-robot.webp" alt="The assembled robot, with the shield wired to every subsystem" loading="lazy"></div></button><figcaption><b>Fig. 4</b><span>The assembled robot, with the shield wired to every subsystem</span></figcaption></figure></div></section>
     </article>
     <aside class="ds-aside">
       <div class="spec"><h2>Key specifications</h2><dl><div class="row"><dt>Team</dt><dd>Section 3, Team 6</dd></div><div class="row"><dt>Controller</dt><dd>Arduino Uno + custom shield</dd></div><div class="row"><dt>Sensors</dt><dd>HC-SR04 ultrasonic, RC522 RFID, HC-05 Bluetooth, DHT11 temp/humidity</dd></div><div class="row"><dt>Actuators</dt><dd>2 DC motors via L298N, servo latch, 16×2 LCD</dd></div><div class="row"><dt>Power</dt><dd>11.1 V LiPo → 5.1 V logic + 7.9 V motor rails</dd></div><div class="row"><dt>Runtime</dt><dd>45 min continuous</dd></div><div class="row"><dt>Tools</dt><dd>Altium Designer, Arduino IDE, multimeter</dd></div></dl></div>
@@ -193,7 +219,7 @@ except KeyboardInterrupt:
   </div>
   <nav class="pager" aria-label="More projects">
     <a href="fpga-sequence-detector.html"><span class="label">← Previous project</span><b>FPGA Sequence Detector</b></a>
-    <a class="next" href="golf-cart-power-and-throttle.html"><span class="label">Next project →</span><b>Golf Cart Power &amp; Throttle</b></a>
+    <a class="next" href="roboracer-autonomous-race-car.html"><span class="label">Next project →</span><b>Roboracer Race Car</b></a>
   </nav>
 </div>
 </main>
@@ -202,7 +228,7 @@ except KeyboardInterrupt:
     <div class="contact-card" data-reveal>
       <div class="contact-grid">
         <div>
-          <p class="label"><span class="num">05</span>Contact</p>
+          
           <h2>Let's build <span class="grad">something.</span></h2>
           <p class="lead">I'm looking for 12–16 month co-op and internship terms starting May 2027 in power and electrical design, controls, robotics, embedded systems or hardware test.</p>
           <div class="btns">
@@ -226,5 +252,6 @@ except KeyboardInterrupt:
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="100"/><path d="M24 31V17M18 23l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/demos.js"></script>
 </body>
 </html>

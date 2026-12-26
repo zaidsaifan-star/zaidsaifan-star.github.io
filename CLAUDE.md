@@ -32,6 +32,7 @@ index.html                    Home page (hand-edited)
 projects/*.html               One datasheet-style page per project (hand-edited)
 assets/css/site.css           Styles; design tokens at the top (dark default + light theme)
 assets/js/site.js             Effects: circuit canvas, reveals, tilt, filters, counters, timeline, lightbox, theme toggle
+assets/js/demos.js            Interactive demos on [data-demo], tabs, page contents (.toc), skill evidence (data-in keys)
 assets/img/                   Project images (.webp)
 assets/video/                 RC car videos (.mp4, H.264, no audio) + poster frames
 assets/Zaid_Saifan_Resume.pdf Résumé linked from the nav and every page
@@ -41,7 +42,7 @@ tools/build.py                LEGACY generator for the previous design — out o
 ```
 
 The 2026-10 redesign was written directly as HTML (no Python on that machine), so the HTML is now the
-source of truth. The header and contact/footer blocks are identical across all 7 pages: change them everywhere.
+source of truth. The header and contact/footer blocks are identical across all 8 pages: change them everywhere.
 Project pages wrap the crumbs + `.ds-head` in `<section class="page-hero">` with a `<canvas class="hero-canvas">`.
 
 ## Design system (keep it consistent)
@@ -53,7 +54,9 @@ Concept: a powered-up circuit board — midnight solder-mask background, copper 
   - `--mask` #7FB0FF dark / #1F4A85 light (secondary blue: tags, logic rails) — **no green accents (Zaid's request)**
 - Animations add `data-reveal` (scroll reveal), `.spot` (cursor glow), `.tilt` (3D tilt), `.magnetic` (buttons).
   Project-page blocks get `data-reveal` automatically in `site.js`. Everything respects `prefers-reduced-motion`.
-- Home-page project cards carry `data-cat` (`pcb`, `robotics`, `circuits`) for the filter; keep filter counts in sync.
+- Home-page project cards carry `data-cat` (`pcb`, `motor`, `code`, `build`, `circuits`); counts fill in automatically. Give the matching `.compare` table row the same `data-cat`.
+- Projects sit in three `.proj-group`s. Each project page opens with a `.brief` (problem / what I did / how it ended) and has at least one demo.
+- `--third` (lavender) is motor phase C only. Demos must say when they are models, not measured data.
 - Add images as `.webp` (≈1600 px long side, quality ~82). Videos: H.264 MP4, `-an`, `-movflags +faststart`.
 
 ## Facts (source: Zaid's résumés — don't invent numbers)
@@ -61,6 +64,7 @@ Concept: a powered-up circuit board — midnight solder-mask background, copper 
 - B.E.Sc. Electrical Engineering, Western University, expected April 2029. Year 2 avg 81.3%, cumulative 76.3%, Dean's Honor List 2025–26. Available for 12–16 month co-op from May 2027.
 - Email zaid.saifan06@gmail.com · Phone (905) 617-1304 · LinkedIn https://www.linkedin.com/in/zaid-saifan-0b369b356
 - Experience: Dr. Zaki Research Lab (Undergrad RA, Sep 2026–present: Roboracer PDB, LiDAR/IMU SLAM, Clearpath Husky wiring); Epsilon Engineers & Architects, Amman (EE Intern, Jun–Jul 2026, 140 h: load calcs, cable sizing, AutoCAD/Revit drawings); Western Engineering AutoPilot (Oct 2025–present: PWM throttle control, golf cart PDB co-design, RC car).
+- BLDC motor (Group 27, team of four, Nov–Dec 2026): 12 V, 2.5 A, 30 W, 2000 rpm, 0.143 N·m are DESIGN values, never measured. It turned on the bench with Arduino + L298N; the sensorless ESC did not start it. Do not publish the course PDFs or student numbers.
 - Golf cart PDB was co-designed with teammate **Abdelrahman** (board silkscreen: "Zaid & Abdelrahman"). Keep the "co-design / contributed" wording.
 
 ## Open items to ask Zaid about
@@ -70,6 +74,8 @@ Concept: a powered-up circuit board — midnight solder-mask background, copper 
 3. **Headshot:** the redesign has no photo slot. If Zaid wants one, add it to the hero (e.g. inside `.status` row) as `assets/img/zaid.jpg`.
 4. **Roboracer photos:** that page still uses a drawn SVG diagram. Add photos when he has them.
 5. Optional: a social preview image (`og:image`) once the final URL is known.
+
+6. **BLDC motor:** real photos and the two bench videos.
 
 ## Checks before every push
 

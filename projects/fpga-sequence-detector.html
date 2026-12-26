@@ -57,15 +57,41 @@
 </div>
 </section>
 <div class="wrap">
+  <div class="brief">
+    <div><h2>The problem</h2><p>Spot a 4-bit pattern anywhere in a continuous stream of bits, using as little logic as possible.</p></div>
+    <div><h2>What I did</h2><p>Designed an 8-state machine, chose its state encoding by hand, and simplified the equations with Karnaugh maps.</p></div>
+    <div><h2>How it ended</h2><p>The same behaviour for 24% less hardware: gate input cost fell from 83 to 63.</p></div>
+  </div>
   <figure class="figure ds-hero"><div class="media"><svg viewBox="0 0 680 300" role="img" aria-label="Eight-state Moore machine with Gray-coded states arranged in a ring; gate input cost reduced from 83 to 63"><defs><marker id="ahf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--copper)"/></marker></defs><path class="dg-cu" d="M224.9 50.3 L251.0 61.1" marker-end="url(#ahf)"/><path class="dg-cu" d="M288.1 97.2 L298.9 123.2" marker-end="url(#ahf)"/><path class="dg-cu" d="M299.7 174.9 L288.9 201.0" marker-end="url(#ahf)"/><path class="dg-cu" d="M252.8 238.1 L226.8 248.9" marker-end="url(#ahf)"/><path class="dg-cu" d="M175.1 249.7 L149.0 238.9" marker-end="url(#ahf)"/><path class="dg-cu" d="M111.9 202.8 L101.1 176.8" marker-end="url(#ahf)"/><path class="dg-cu" d="M100.3 125.1 L111.1 99.0" marker-end="url(#ahf)"/><path class="dg-cu" d="M147.2 61.9 L173.2 51.1" marker-end="url(#ahf)"/><circle class="dg-box" cx="200.0" cy="40.0" r="25"/><text class="dg-s" x="200.0" y="36.0" text-anchor="middle">S0</text><text class="dg-t" x="200.0" y="52.0" text-anchor="middle" style="font-family:var(--f-mono);font-size:12px">000</text><circle class="dg-box" cx="277.8" cy="72.2" r="25"/><text class="dg-s" x="277.8" y="68.2" text-anchor="middle">S1</text><text class="dg-t" x="277.8" y="84.2" text-anchor="middle" style="font-family:var(--f-mono);font-size:12px">001</text><circle class="dg-box" cx="310.0" cy="150.0" r="25"/><text class="dg-s" x="310.0" y="146.0" text-anchor="middle">S2</text><text class="dg-t" x="310.0" y="162.0" text-anchor="middle" style="font-family:var(--f-mono);font-size:12px">011</text><circle class="dg-box" cx="277.8" cy="227.8" r="25"/><text class="dg-s" x="277.8" y="223.8" text-anchor="middle">S3</text><text class="dg-t" x="277.8" y="239.8" text-anchor="middle" style="font-family:var(--f-mono);font-size:12px">010</text><circle class="dg-box" cx="200.0" cy="260.0" r="25"/><text class="dg-s" x="200.0" y="256.0" text-anchor="middle">S4</text><text class="dg-t" x="200.0" y="272.0" text-anchor="middle" style="font-family:var(--f-mono);font-size:12px">110</text><circle class="dg-box" cx="122.2" cy="227.8" r="25"/><text class="dg-s" x="122.2" y="223.8" text-anchor="middle">S5</text><text class="dg-t" x="122.2" y="239.8" text-anchor="middle" style="font-family:var(--f-mono);font-size:12px">111</text><circle class="dg-box" cx="90.0" cy="150.0" r="25"/><text class="dg-s" x="90.0" y="146.0" text-anchor="middle">S6</text><text class="dg-t" x="90.0" y="162.0" text-anchor="middle" style="font-family:var(--f-mono);font-size:12px">101</text><circle class="dg-box-cu" cx="122.2" cy="72.2" r="25"/><text class="dg-s" x="122.2" y="68.2" text-anchor="middle">S7</text><text class="dg-t" x="122.2" y="84.2" text-anchor="middle" style="font-family:var(--f-mono);font-size:12px">100</text><text class="dg-s" x="200" y="154" text-anchor="middle">one bit flips</text><text class="dg-s" x="200" y="168" text-anchor="middle">per transition</text><text class="dg-cu-t" x="400" y="70">GATE INPUT COST</text><rect x="400" y="88" width="249" height="34" rx="4" style="fill:var(--line)"/><text class="dg-t" x="410" y="110">Binary · 83</text><rect x="400" y="136" width="189" height="34" rx="4" style="fill:var(--copper)"/><text class="dg-t" x="410" y="158" style="fill:var(--paper)">Gray · 63</text><text class="dg-t" x="400" y="210" style="font-size:30px;font-weight:800;fill:var(--copper)">−24%</text><text class="dg-s" x="400" y="232">same behaviour, less hardware</text></svg></div><figcaption><b>Fig. 0</b><span>State ring with Gray-coded assignments, and the gate input cost before and after.</span></figcaption></figure>
   <div class="ds-body">
     <article class="prose">
-<section><h2><small>Design</small>The machine</h2><p>A Moore machine with <strong>8 states</strong>, built from D flip-flops, that detects a 4-bit sequence anywhere in a continuous stream. When a partial match breaks, the machine falls back to the state for the suffix it has already seen instead of resetting to zero.</p></section>
-<section><h2><small>Optimization</small>Cheaper in gates</h2><ul>
+<section><h2>The machine</h2><p>A Moore machine with <strong>8 states</strong>, built from D flip-flops, that detects a 4-bit sequence anywhere in a continuous stream. When a partial match breaks, the machine falls back to the state for the suffix it has already seen instead of resetting to zero.</p>
+<div class="demo" data-demo="fsm">
+  <div class="demo-head"><h3>Feed it some bits</h3><div class="seg seg-pat" role="group" aria-label="Pattern to find"><button type="button" class="is-on" value="1011">1011</button><button type="button" value="1101">1101</button><button type="button" value="0110">0110</button></div></div>
+  <div class="demo-body">
+    <div class="fsm-tape"></div>
+    <ol class="fsm-states"></ol>
+    <p class="fsm-say demo-lead" role="status"></p>
+    <div class="row-ctrls"><div class="fsm-bits" style="display:flex;gap:.5rem"><button class="demo-btn" type="button" value="0">Send 0</button><button class="demo-btn" type="button" value="1">Send 1</button><button class="demo-btn" type="button" value="r">8 random bits</button></div><span>Matches: <b data-c="found">0</b></span></div>
+  </div>
+  <p class="demo-foot">A simplified 5-state version to show the fallback idea, with example patterns. The coursework design used 8 states.</p>
+</div>
+</section>
+<section><h2>Cheaper in gates</h2><ul>
 <li>A custom <strong>Gray-code</strong> state assignment changes only one state bit per transition, which reduces the terms each next-state equation has to cover.</li>
-<li><strong>Karnaugh-map</strong> simplification took total gate input cost from 83 to 63, a 24% cut with no change in behaviour.</li></ul></section>
-<section><h2><small>Simulation</small>Verification</h2><p>I checked timing and state transitions in Quartus Prime simulation, covering partial matches, broken matches and back-to-back detections as well as the normal case.</p></section>
-<section><h2><small>Validation</small>Results</h2><div class="results"><div class="result"><b>83 → 63</b><span>gate input cost</span></div><div class="result"><b>−24%</b><span>hardware cost, same behaviour</span></div><div class="result"><b>8</b><span>Moore states</span></div></div></section>
+<li><strong>Karnaugh-map</strong> simplification took total gate input cost from 83 to 63, a 24% cut with no change in behaviour.</li></ul>
+<p>Gate input cost counts every input to every gate, so it is a fair stand-in for how much logic a design needs. The behaviour is fixed by the problem. The names you give the states are not, and choosing them well makes the equations shorter.</p>
+<div class="demo" data-demo="gray">
+  <div class="demo-head"><h3>Count the flips</h3><div><button class="demo-btn demo-reset" type="button">Reset</button></div></div>
+  <div class="demo-body">
+    <div class="gray-rows"><div data-row="bin"><span>Binary</span><span class="bits"></span><span><b data-c="bin">0</b> flips</span></div><div data-row="gray"><span>Gray code</span><span class="bits"></span><span><b data-c="gray">0</b> flips</span></div></div>
+    <div class="row-ctrls"><button class="demo-btn gray-step" type="button">Next state</button><button class="demo-btn gray-lap" type="button">Full lap of 8</button><span>State: <b data-c="steps">S0</b></span></div>
+  </div>
+  <p class="demo-foot">Stepping round all 8 states flips 14 bits in binary and 8 in Gray code.</p>
+</div>
+</section>
+<section><h2>Verification</h2><p>I checked timing and state transitions in Quartus Prime simulation, covering partial matches, broken matches and back-to-back detections as well as the normal case.</p></section>
+<section><h2>Results</h2><div class="results"><div class="result"><b>83 → 63</b><span>gate input cost</span></div><div class="result"><b>−24%</b><span>hardware cost, same behaviour</span></div><div class="result"><b>8</b><span>Moore states</span></div></div></section>
     </article>
     <aside class="ds-aside">
       <div class="spec"><h2>Key specifications</h2><dl><div class="row"><dt>Tool</dt><dd>Quartus Prime</dd></div><div class="row"><dt>Elements</dt><dd>D flip-flops</dd></div><div class="row"><dt>States</dt><dd>8, Moore</dd></div><div class="row"><dt>Encoding</dt><dd>Custom Gray code</dd></div><div class="row"><dt>Gate input cost</dt><dd>83 → 63</dd></div><div class="row"><dt>Reduction</dt><dd>24%</dd></div></dl></div>
@@ -83,7 +109,7 @@
     <div class="contact-card" data-reveal>
       <div class="contact-grid">
         <div>
-          <p class="label"><span class="num">05</span>Contact</p>
+          
           <h2>Let's build <span class="grad">something.</span></h2>
           <p class="lead">I'm looking for 12–16 month co-op and internship terms starting May 2027 in power and electrical design, controls, robotics, embedded systems or hardware test.</p>
           <div class="btns">
@@ -107,5 +133,6 @@
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="100"/><path d="M24 31V17M18 23l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/demos.js"></script>
 </body>
 </html>

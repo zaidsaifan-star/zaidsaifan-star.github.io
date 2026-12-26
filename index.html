@@ -53,8 +53,8 @@
       <span class="status"><i></i>Open to 12–16 month co-op · May 2027</span>
       <p class="hello">Hi, I'm</p>
       <h1 class="hero-name" aria-label="Zaid Saifan"><span class="split">Zaid</span> <span class="split grad">Saifan</span></h1>
-      <p class="typed" aria-live="polite"><span class="prompt">&gt;</span> <span class="typed-text" data-words="Electrical Engineering @ Western|designing power distribution boards|wiring &amp; debugging robots|writing PWM motor control|integrating LiDAR + IMU for SLAM">Electrical Engineering @ Western</span><span class="caret" aria-hidden="true"></span></p>
-      <p class="lede">I design power distribution boards, wire and debug robots, and write the control code that makes them move. Recently that has meant an autonomous golf cart, a 1/10-scale race car and building electrical design work in industry.</p>
+      <p class="typed" aria-live="polite"><span class="prompt">&gt;</span> <span class="typed-text" data-words="Electrical Engineering @ Western|designing power distribution boards|wiring &amp; debugging robots|winding a brushless motor by hand|writing PWM motor control|integrating LiDAR + IMU for SLAM">Electrical Engineering @ Western</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lede">I design power boards, wire and debug robots, and write the code that makes them move. Lately that means an autonomous golf cart, a 1/10-scale race car, and a brushless motor my team wound by hand.</p>
       <div class="btns">
         <a class="btn magnetic" href="#work">See my projects
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -69,21 +69,18 @@
     </div>
 
     <div class="hero-visual">
-      <figure class="board tilt" data-tilt="8">
-        <div class="board-img">
-          <img src="assets/img/hospital-pcb-layout.webp" alt="Altium PCB layout of the custom Arduino shield for the hospital delivery robot" width="645" height="473">
-          <span class="scan" aria-hidden="true"></span>
+      <a class="board tilt" data-tilt="8" href="projects/bldc-motor.html" aria-label="Open the 3-phase brushless motor project">
+        <div class="board-img board-motor"><div data-demo="motor-mini"></div></div>
+        <div class="titleblock">
+          <div><span>Title</span><b>3-phase motor</b></div>
+          <div><span>Layout</span><b>12 slots, 14 poles</b></div>
+          <div><span>Built by</span><b>Team of 4</b></div>
+          <div><span>Model speed</span><b data-motor-rpm>18 rpm</b></div>
         </div>
-        <div class="titleblock" aria-label="Drawing title block">
-          <div><span>Title</span><b>Delivery robot shield</b></div>
-          <div><span>Tool</span><b>Altium Designer</b></div>
-          <div><span>Drawn</span><b>Z. Saifan</b></div>
-          <div><span>Rev</span><b>A · 1 of 1</b></div>
-        </div>
-      </figure>
-      <span class="float-chip c1" aria-hidden="true"><b>15–20 A</b> power board</span>
-      <span class="float-chip c2" aria-hidden="true"><i></i>LiDAR + IMU SLAM</span>
-      <span class="float-chip c3" aria-hidden="true">PWM · ESC</span>
+      </a>
+      <span class="float-chip c1" aria-hidden="true"><b>12 × 20</b> turns, by hand</span>
+      <span class="float-chip c2" aria-hidden="true"><i></i>14 magnets</span>
+      <span class="float-chip c3" aria-hidden="true">Arduino + L298N</span>
     </div>
   </div>
   <a class="scroll-cue" href="#about" aria-label="Scroll to about"><span></span></a>
@@ -95,7 +92,7 @@
     <div class="fact" data-reveal><b><span data-count="81.3" data-dec="1">81.3</span>%</b><span>Year 2 average · Dean's Honor List 2025–26</span></div>
     <div class="fact" data-reveal><b><span data-count="15">15</span>–<span data-count="20">20</span> A</b><span>power board co-designed for an autonomous golf cart</span></div>
     <div class="fact" data-reveal><b><span data-count="140">140</span> h</b><span>building electrical design internship, Amman</span></div>
-    <div class="fact" data-reveal><b><span data-count="6">6</span></b><span>documented hardware projects</span></div>
+    <div class="fact" data-reveal><b><span data-count="7">7</span></b><span>hardware projects, each with a write-up you can play with</span></div>
   </div>
 </section>
 
@@ -110,7 +107,7 @@
 <section class="section" id="about">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div><p class="label"><span class="num">01</span>What I do</p><h2>Hardware that <span class="grad">works on the bench</span> and in the field.</h2></div>
+      <div><h2>Hardware that <span class="grad">works on the bench</span> and in the field.</h2></div>
       <p>From copper pours to control loops, I like owning the whole path: the schematic, the board, the wiring harness and the firmware that ties it together.</p>
     </div>
     <div class="pillars">
@@ -140,93 +137,121 @@
 <section class="section" id="work">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <div><p class="label"><span class="num">02</span>Selected work</p><h2>Projects</h2></div>
-      <p>Each project has a full write-up with the design decisions, specs and results. Start with the delivery robot for the most complete build.</p>
+      <div><h2>Projects</h2></div>
+      <p>Seven builds in three groups. Every write-up opens with the problem, my part and the result, then lets you try the core idea yourself.</p>
     </div>
-
-    <div class="filters" role="group" aria-label="Filter projects" data-reveal>
-      <button type="button" class="is-on" data-filter="all">All <span>6</span></button>
-      <button type="button" data-filter="pcb">PCB &amp; Power <span>4</span></button>
-      <button type="button" data-filter="robotics">Robotics &amp; Controls <span>4</span></button>
-      <button type="button" data-filter="circuits">Circuits &amp; Logic <span>2</span></button>
+    <div class="work-bar" data-reveal>
+      <div class="filters" role="group" aria-label="Filter projects by skill">
+        <button type="button" class="is-on" data-filter="all">All <span>7</span></button>
+        <button type="button" data-filter="pcb">PCB design <span>4</span></button>
+        <button type="button" data-filter="motor">Motor control <span>3</span></button>
+        <button type="button" data-filter="code">Embedded code <span>3</span></button>
+        <button type="button" data-filter="build">Hands-on build <span>3</span></button>
+        <button type="button" data-filter="circuits">Circuits &amp; logic <span>2</span></button>
+      </div>
+      <div class="seg view-toggle" role="group" aria-label="Project view"><button type="button" class="is-on" value="cards" aria-pressed="true">Cards</button><button type="button" value="table" aria-pressed="false">Compare</button></div>
     </div>
-
-    <div class="projects">
-      <a class="proj proj--feature spot tilt" data-tilt="3" data-cat="pcb robotics" href="projects/hospital-delivery-robot.html" data-reveal>
+    <div class="proj-group" id="robots">
+      <div class="group-head" data-reveal><h3>Robots and vehicles</h3><p>Machines that move and sense. The common thread is keeping noisy motors away from sensitive electronics.</p></div>
+      <div class="projects">
+      <a class="proj proj--feature  spot tilt" data-tilt="3" data-cat="pcb code build" href="projects/hospital-delivery-robot.html" data-reveal>
         <div class="proj-media"><img src="assets/img/hospital-robot.webp" alt="The assembled hospital delivery robot with its custom PCB shield and RFID-locked cargo box" loading="lazy"><span class="proj-badge">Featured</span></div>
         <div class="proj-body">
           <p class="label label--copper">Western University · Team design project</p>
           <h3>Hospital Autonomous Secure Delivery Robot</h3>
-          <p>Custom Altium PCB shield that ties 5 sensors and 4 actuator systems into one Arduino control loop, with an RFID-locked cargo box and a 20 cm obstacle stop.</p>
-          <div class="mini-stats"><span><b>45 min</b>runtime</span><span><b>100%</b>tests passed</span><span><b>&lt; 20 cm</b>obstacle stop</span></div>
-          <ul class="tags"><li>Altium Designer</li><li>Arduino C++</li><li>PCB assembly</li><li>RFID</li><li>Power rails</li></ul>
+          <dl class="brief-mini"><div><dt>Problem</dt><dd>Move supplies between departments and release them only to the right person.</dd></div><div><dt>My part</dt><dd>Electrical architecture, a custom Arduino shield, assembly and control integration.</dd></div><div><dt>Result</dt><dd><b>45 min</b> runtime, <b>100%</b> of integration tests passed, stops within <b>20 cm</b>.</dd></div></dl>
+          <ul class="tags"><li>Altium Designer</li><li>Arduino C++</li><li>RFID</li><li>PCB assembly</li></ul>
           <span class="proj-more">Read the write-up <span aria-hidden="true">→</span></span>
         </div>
       </a>
-
-      <a class="proj proj--feature proj--rev spot tilt" data-tilt="3" data-cat="pcb robotics" href="projects/golf-cart-power-and-throttle.html" data-reveal>
-        <div class="proj-media"><img src="assets/img/pdb-3d.webp" alt="3D render of the golf cart power distribution board in Altium" loading="lazy"><span class="proj-badge">Current</span></div>
-        <div class="proj-body">
-          <p class="label label--copper">Western Engineering AutoPilot · Oct 2025 – present</p>
-          <h3>Autonomous Golf Cart: Power Distribution &amp; Throttle Control</h3>
-          <p>PWM throttle control through a high-current ESC, and a 2-layer, 2 oz copper power distribution board that carries 15–20 A from a 24 V LiFePO₄ pack.</p>
-          <div class="mini-stats"><span><b>15–20 A</b>continuous</span><span><b>3</b>power tiers</span><span><b>2 oz</b>copper</span></div>
-          <ul class="tags"><li>Altium Designer</li><li>PWM</li><li>ESC</li><li>IPC-2221</li></ul>
-          <span class="proj-more">Read the write-up <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-
-      <a class="proj spot tilt" data-tilt="4" data-cat="pcb robotics" href="projects/roboracer-autonomous-race-car.html" data-reveal>
+      <a class="proj spot tilt" data-tilt="4" data-cat="pcb" href="projects/roboracer-autonomous-race-car.html" data-reveal>
         <div class="proj-media proj-media--svg"><svg viewBox="0 0 680 280" role="img" aria-label="Power distribution: battery feeds a custom board that separates protected actuator rails from an isolated logic rail"><defs><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--copper)"/></marker></defs><rect class="dg-box-cu" x="14" y="110" width="110" height="60" rx="6"/><text class="dg-t" x="69.0" y="137.0" text-anchor="middle">Battery</text><text class="dg-s" x="69.0" y="153.0" text-anchor="middle">drive pack</text><path class="dg-cu" d="M124 140 H160" marker-end="url(#ahb)"/><rect class="dg-box-cu" x="162" y="90" width="140" height="100" rx="6"/><text class="dg-t" x="232.0" y="137.0" text-anchor="middle">Custom PDB</text><text class="dg-s" x="232.0" y="153.0" text-anchor="middle">Altium Designer</text><path class="dg-cu" d="M302 115 H340 V58 H372" marker-end="url(#ahb)"/><path class="dg-cu" d="M340 115 V118 H372" marker-end="url(#ahb)"/><text class="dg-cu-t" x="372" y="22">protected actuator rails</text><rect class="dg-box" x="374" y="32" width="136" height="50" rx="6"/><text class="dg-t" x="442.0" y="54.0" text-anchor="middle">VESC</text><text class="dg-s" x="442.0" y="70.0" text-anchor="middle">motor controller</text><rect class="dg-box" x="374" y="94" width="136" height="50" rx="6"/><text class="dg-t" x="442.0" y="116.0" text-anchor="middle">Steering servos</text><text class="dg-s" x="442.0" y="132.0" text-anchor="middle">high torque</text><path class="dg-mask" d="M302 165 H340 V222 H372" marker-end="url(#ahb)"/><text class="dg-cu-t" x="372" y="190" style="fill:var(--mask)">isolated logic rail</text><rect class="dg-box-mask" x="374" y="198" width="136" height="50" rx="6"/><text class="dg-t" x="442.0" y="220.0" text-anchor="middle">Onboard computer</text><text class="dg-s" x="442.0" y="236.0" text-anchor="middle">SLAM</text><path class="dg-mask" d="M510 223 H540 V196 H556" marker-end="url(#ahb)"/><path class="dg-mask" d="M540 223 V250 H556" marker-end="url(#ahb)"/><rect class="dg-box-mask" x="558" y="176" width="108" height="40" rx="6"/><text class="dg-t" x="612.0" y="200.5" text-anchor="middle">2D LiDAR</text><rect class="dg-box-mask" x="558" y="230" width="108" height="40" rx="6"/><text class="dg-t" x="612.0" y="254.5" text-anchor="middle">IMU</text></svg></div>
         <div class="proj-body">
           <p class="label label--copper">Dr. Zaki Research Lab · Sep 2026 – present</p>
-          <h3>Roboracer 1/10-Scale Autonomous Race Car</h3>
-          <p>Custom Altium power board that isolates the VESC and steering-servo rails from noise-sensitive logic, plus 2D LiDAR and IMU integration for real-time SLAM.</p>
-          <ul class="tags"><li>Altium Designer</li><li>LiDAR</li><li>IMU</li><li>SLAM</li><li>ROS</li></ul>
+          <h3>Roboracer 1/10-Scale Race Car</h3>
+          <dl class="brief-mini"><div><dt>Problem</dt><dd>Drive motors and sensitive sensors share one small car.</dd></div><div><dt>My part</dt><dd>Power board with separate rails, LiDAR and IMU hookup, printed mounts.</dd></div><div><dt>Result</dt><dd>In progress, as undergraduate research.</dd></div></dl>
+          <ul class="tags"><li>Altium Designer</li><li>LiDAR</li><li>IMU</li><li>ROS</li></ul>
           <span class="proj-more">Read the write-up <span aria-hidden="true">→</span></span>
         </div>
       </a>
-
-      <a class="proj spot tilt" data-tilt="4" data-cat="robotics" href="projects/wireless-rc-car.html" data-reveal>
+      <a class="proj spot tilt" data-tilt="4" data-cat="motor code build" href="projects/wireless-rc-car.html" data-reveal>
         <div class="proj-media"><img src="assets/img/rc-three-quarter.webp" alt="The finished wireless RC car with its printed front wing, rear wing and red-rimmed wheels" loading="lazy"><span class="proj-badge proj-badge--video">▶ Video</span></div>
         <div class="proj-body">
           <p class="label label--copper">Western Engineering AutoPilot</p>
           <h3>Wireless RC Car with Electronic Differential</h3>
-          <p>Electronic differential on two independent rear motors, servo steering, Arduino C++ firmware for wireless PS5 input, and a SolidWorks chassis.</p>
-          <ul class="tags"><li>Arduino C++</li><li>Python</li><li>SolidWorks</li><li>L298N</li><li>PWM</li></ul>
+          <dl class="brief-mini"><div><dt>Problem</dt><dd>A fixed rear axle makes a wheel slip in every corner.</dd></div><div><dt>My part</dt><dd>Two independently driven rear motors, circuit, chassis and control code.</dd></div><div><dt>Result</dt><dd>Drives from a PS5 controller, with video.</dd></div></dl>
+          <ul class="tags"><li>Arduino C++</li><li>Python</li><li>SolidWorks</li><li>L298N</li></ul>
           <span class="proj-more">Read the write-up <span aria-hidden="true">→</span></span>
         </div>
       </a>
-
+      </div>
+    </div>
+    <div class="proj-group" id="power">
+      <div class="group-head" data-reveal><h3>Power and motors</h3><p>Getting current to where it does work, and understanding what happens when it gets there.</p></div>
+      <div class="projects">
+      <a class="proj proj--feature  spot tilt" data-tilt="3" data-cat="motor code build" href="projects/bldc-motor.html" data-reveal>
+        <div class="proj-media proj-media--paper"><img src="assets/img/motor-inrunner-exploded.webp" alt="Exploded CAD view of the 3D-printed inrunner motor: end caps, stator ring, rotor and shaft" loading="lazy"><span class="proj-badge">New</span></div>
+        <div class="proj-body">
+          <p class="label label--copper">Western University · Nov – Dec 2026</p>
+          <h3>3-Phase Brushless Motor, Built From Scratch</h3>
+          <dl class="brief-mini"><div><dt>Problem</dt><dd>Design a motor that fits a strict power and size limit, from a basic parts kit.</dd></div><div><dt>My part</dt><dd>Design, hand winding and bench testing, in a team of four.</dd></div><div><dt>Result</dt><dd><b>12 coils</b> wound, <b>4 faults</b> traced, turning on the bench. It did not start on the course ESC, and I explain why.</dd></div></dl>
+          <ul class="tags"><li>Motor winding</li><li>Arduino C++</li><li>3D printing</li><li>Fault finding</li></ul>
+          <span class="proj-more">Read the write-up <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      <a class="proj proj--feature proj--rev spot tilt" data-tilt="3" data-cat="pcb motor" href="projects/golf-cart-power-and-throttle.html" data-reveal>
+        <div class="proj-media"><img src="assets/img/pdb-3d.webp" alt="3D render of the golf cart power distribution board in Altium" loading="lazy"><span class="proj-badge">Current</span></div>
+        <div class="proj-body">
+          <p class="label label--copper">Western Engineering AutoPilot · Oct 2025 – present</p>
+          <h3>Autonomous Golf Cart: Power and Throttle</h3>
+          <dl class="brief-mini"><div><dt>Problem</dt><dd>A full-scale vehicle with loose, point-to-point high-current wiring.</dd></div><div><dt>My part</dt><dd>PWM throttle control, and co-design of the power distribution board.</dd></div><div><dt>Result</dt><dd><b>15–20 A</b> board in 2 oz copper, with <b>3</b> supply levels.</dd></div></dl>
+          <ul class="tags"><li>Altium Designer</li><li>PWM</li><li>ESC</li><li>IPC-2221</li></ul>
+          <span class="proj-more">Read the write-up <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+      </div>
+    </div>
+    <div class="proj-group" id="circuits">
+      <div class="group-head" data-reveal><h3>Circuits and digital logic</h3><p>Smaller projects that go deep on one idea, from simulation through to proof.</p></div>
+      <div class="projects">
       <a class="proj spot tilt" data-tilt="4" data-cat="pcb circuits" href="projects/analog-function-generator.html" data-reveal>
         <div class="proj-media proj-media--svg"><svg viewBox="0 0 680 300" role="img" aria-label="Three-stage signal chain producing square, triangle and sine waves at 4.4 kHz and 10 V"><defs><marker id="ahw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--copper)"/></marker></defs><rect class="dg-box-cu" x="20" y="24" width="180" height="52" rx="6"/><text class="dg-t" x="110" y="47" text-anchor="middle">Oscillator</text><text class="dg-s" x="110" y="63" text-anchor="middle">TL082 core</text><rect class="dg-box" x="250" y="24" width="180" height="52" rx="6"/><text class="dg-t" x="340" y="47" text-anchor="middle">Integrator</text><text class="dg-s" x="340" y="63" text-anchor="middle">square → triangle</text><rect class="dg-box" x="480" y="24" width="180" height="52" rx="6"/><text class="dg-t" x="570" y="47" text-anchor="middle">Shaper</text><text class="dg-s" x="570" y="63" text-anchor="middle">triangle → sine</text><path class="dg-cu" d="M200 50 H248" marker-end="url(#ahw)"/><path class="dg-cu" d="M430 50 H478" marker-end="url(#ahw)"/><line class="dg-grid" x1="20" y1="190" x2="200" y2="190"/><path class="dg-cu" d="M20 138 H65 V242 H110 V138 H155 V242 H200 V138"/><text class="dg-t" x="20" y="282">Square</text><line class="dg-grid" x1="250" y1="190" x2="430" y2="190"/><path class="dg-cu" d="M250 138 L295 242 L340 138 L385 242 L430 138"/><text class="dg-t" x="250" y="282">Triangle</text><line class="dg-grid" x1="480" y1="190" x2="660" y2="190"/><path class="dg-cu" d="M480 190 C487.4 163 494.3 138 502.5 138 C510.7 138 517.6 163 525 190 C532.4 217 539.3 242 547.5 242 C555.7 242 562.6 217 570 190 C577.4 163 584.3 138 592.5 138 C600.7 138 607.6 163 615 190 C622.4 217 629.3 242 637.5 242 C645.7 242 652.6 217 660 190"/><text class="dg-t" x="480" y="282">Sine</text><text class="dg-cu-t" x="660" y="290" text-anchor="end">4.4 kHz · 10 V</text></svg></div>
         <div class="proj-body">
           <p class="label label--copper">Western University · Electronic circuits</p>
           <h3>Analog Function Generator and PCB</h3>
-          <p>TL082 op-amp generator producing square, triangle and sine waves at 4.4 kHz and 10 V, simulated in Micro-Cap and built on an Altium PCB.</p>
+          <dl class="brief-mini"><div><dt>Problem</dt><dd>Make three clean waveforms from analog parts alone.</dd></div><div><dt>My part</dt><dd>Simulation, schematic, layout, soldering and measurement.</dd></div><div><dt>Result</dt><dd><b>4.4 kHz</b> at 10 V, matching the simulation.</dd></div></dl>
           <ul class="tags"><li>Micro-Cap</li><li>Altium Designer</li><li>Op-amps</li><li>Oscilloscope</li></ul>
           <span class="proj-more">Read the write-up <span aria-hidden="true">→</span></span>
         </div>
       </a>
-
       <a class="proj spot tilt" data-tilt="4" data-cat="circuits" href="projects/fpga-sequence-detector.html" data-reveal>
         <div class="proj-media proj-media--svg"><svg viewBox="0 0 680 300" role="img" aria-label="Eight-state Moore machine with Gray-coded states arranged in a ring; gate input cost reduced from 83 to 63"><defs><marker id="ahf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--copper)"/></marker></defs><path class="dg-cu" d="M224.9 50.3 L251.0 61.1" marker-end="url(#ahf)"/><path class="dg-cu" d="M288.1 97.2 L298.9 123.2" marker-end="url(#ahf)"/><path class="dg-cu" d="M299.7 174.9 L288.9 201.0" marker-end="url(#ahf)"/><path class="dg-cu" d="M252.8 238.1 L226.8 248.9" marker-end="url(#ahf)"/><path class="dg-cu" d="M175.1 249.7 L149.0 238.9" marker-end="url(#ahf)"/><path class="dg-cu" d="M111.9 202.8 L101.1 176.8" marker-end="url(#ahf)"/><path class="dg-cu" d="M100.3 125.1 L111.1 99.0" marker-end="url(#ahf)"/><path class="dg-cu" d="M147.2 61.9 L173.2 51.1" marker-end="url(#ahf)"/><circle class="dg-box" cx="200.0" cy="40.0" r="25"/><text class="dg-s" x="200.0" y="36.0" text-anchor="middle">S0</text><text class="dg-t dg-code" x="200.0" y="52.0" text-anchor="middle">000</text><circle class="dg-box" cx="277.8" cy="72.2" r="25"/><text class="dg-s" x="277.8" y="68.2" text-anchor="middle">S1</text><text class="dg-t dg-code" x="277.8" y="84.2" text-anchor="middle">001</text><circle class="dg-box" cx="310.0" cy="150.0" r="25"/><text class="dg-s" x="310.0" y="146.0" text-anchor="middle">S2</text><text class="dg-t dg-code" x="310.0" y="162.0" text-anchor="middle">011</text><circle class="dg-box" cx="277.8" cy="227.8" r="25"/><text class="dg-s" x="277.8" y="223.8" text-anchor="middle">S3</text><text class="dg-t dg-code" x="277.8" y="239.8" text-anchor="middle">010</text><circle class="dg-box" cx="200.0" cy="260.0" r="25"/><text class="dg-s" x="200.0" y="256.0" text-anchor="middle">S4</text><text class="dg-t dg-code" x="200.0" y="272.0" text-anchor="middle">110</text><circle class="dg-box" cx="122.2" cy="227.8" r="25"/><text class="dg-s" x="122.2" y="223.8" text-anchor="middle">S5</text><text class="dg-t dg-code" x="122.2" y="239.8" text-anchor="middle">111</text><circle class="dg-box" cx="90.0" cy="150.0" r="25"/><text class="dg-s" x="90.0" y="146.0" text-anchor="middle">S6</text><text class="dg-t dg-code" x="90.0" y="162.0" text-anchor="middle">101</text><circle class="dg-box-cu" cx="122.2" cy="72.2" r="25"/><text class="dg-s" x="122.2" y="68.2" text-anchor="middle">S7</text><text class="dg-t dg-code" x="122.2" y="84.2" text-anchor="middle">100</text><text class="dg-s" x="200" y="154" text-anchor="middle">one bit flips</text><text class="dg-s" x="200" y="168" text-anchor="middle">per transition</text><text class="dg-cu-t" x="400" y="70">GATE INPUT COST</text><rect class="dg-bar" x="400" y="88" width="249" height="34" rx="4"/><text class="dg-t" x="410" y="110">Binary · 83</text><rect class="dg-bar-cu" x="400" y="136" width="189" height="34" rx="4"/><text class="dg-t dg-on-cu" x="410" y="158">Gray · 63</text><text class="dg-big" x="400" y="210">−24%</text><text class="dg-s" x="400" y="232">same behaviour, less hardware</text></svg></div>
         <div class="proj-body">
           <p class="label label--copper">Western University · Digital logic</p>
-          <h3>FPGA Sequence Detector and Logic Optimization</h3>
-          <p>8-state Moore FSM in Quartus Prime. A custom Gray-code state assignment and Karnaugh-map simplification cut gate input cost from 83 to 63.</p>
+          <h3>FPGA Sequence Detector</h3>
+          <dl class="brief-mini"><div><dt>Problem</dt><dd>Find a 4-bit pattern in a stream with as little logic as possible.</dd></div><div><dt>My part</dt><dd>State machine design, custom Gray encoding, K-map simplification.</dd></div><div><dt>Result</dt><dd>Gate input cost cut from <b>83 to 63</b>, or 24%.</dd></div></dl>
           <ul class="tags"><li>Quartus Prime</li><li>FPGA</li><li>Moore FSM</li><li>K-maps</li></ul>
           <span class="proj-more">Read the write-up <span aria-hidden="true">→</span></span>
         </div>
       </a>
+      </div>
     </div>
+    <div class="compare"><table><thead><tr><th>Project</th><th>What it is</th><th>My part</th><th>Result</th></tr></thead><tbody>
+      <tr data-cat="pcb code build"><th><a href="projects/hospital-delivery-robot.html">Hospital Delivery Robot</a></th><td>2 rails, 5 sensors, 4 actuator systems</td><td>Electrical architecture, PCB, control</td><td>45 min runtime, all integration tests passed</td></tr>
+      <tr data-cat="pcb"><th><a href="projects/roboracer-autonomous-race-car.html">Roboracer Race Car</a></th><td>Isolated motor and logic rails, LiDAR + IMU</td><td>Power board, sensor integration, mounts</td><td>In progress</td></tr>
+      <tr data-cat="motor code build"><th><a href="projects/wireless-rc-car.html">Wireless RC Car</a></th><td>2 rear motors, servo steering, PS5 input</td><td>Circuit, chassis, control code</td><td>Driving, demonstrated live</td></tr>
+      <tr data-cat="motor code build"><th><a href="projects/bldc-motor.html">3-Phase BLDC Motor</a></th><td>12 slots, 14 poles, designed for 12 V and 30 W</td><td>Design, winding, bench test (team of 4)</td><td>Turned on the bench. Did not start on the ESC</td></tr>
+      <tr data-cat="pcb motor"><th><a href="projects/golf-cart-power-and-throttle.html">Golf Cart Power and Throttle</a></th><td>24 V pack, 15–20 A, 2-layer 2 oz board</td><td>Throttle control, board co-design</td><td>Board and documents ready for design review</td></tr>
+      <tr data-cat="pcb circuits"><th><a href="projects/analog-function-generator.html">Analog Function Generator</a></th><td>Square, triangle and sine, 4.4 kHz, 10 V</td><td>Simulation to soldered board</td><td>Hardware matched the simulation</td></tr>
+      <tr data-cat="circuits"><th><a href="projects/fpga-sequence-detector.html">FPGA Sequence Detector</a></th><td>8-state Moore machine, Gray coded</td><td>State machine and logic optimization</td><td>24% lower gate input cost</td></tr>
+    </tbody></table></div>
   </div>
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
 <section class="section" id="experience">
   <div class="wrap">
-    <div class="section-head" data-reveal><div><p class="label"><span class="num">03</span>Where I've worked</p><h2>Experience</h2></div></div>
+    <div class="section-head" data-reveal><div><h2>Experience</h2></div></div>
     <div class="timeline">
       <span class="timeline-line" aria-hidden="true"><span></span></span>
       <article class="job" data-reveal>
@@ -280,7 +305,7 @@
 <!-- ================= EDUCATION + SKILLS ================= -->
 <section class="section" id="skills">
   <div class="wrap">
-    <div class="section-head" data-reveal><div><p class="label"><span class="num">04</span>Education &amp; toolkit</p><h2>Skills</h2></div></div>
+    <div class="section-head" data-reveal><div><h2>Skills</h2></div></div>
     <div class="two-col">
       <div class="edu spot" data-reveal>
         <div class="edu-top">
@@ -306,11 +331,12 @@
       </div>
 
       <div class="skills">
-        <div class="skill-group spot" data-reveal><h3><i>⚡</i>Power &amp; electrical design</h3><ul class="chips"><li>Load calculations</li><li>Cable sizing &amp; voltage drop</li><li>Single-line diagrams</li><li>Panel schedules</li><li>Lighting &amp; power layouts</li><li>Power distribution boards</li><li>Trace-width sizing</li></ul></div>
-        <div class="skill-group spot" data-reveal><h3><i>⚙</i>Controls, robotics &amp; embedded</h3><ul class="chips"><li>PWM motor control</li><li>ESCs &amp; servos</li><li>DC motor drives</li><li>Microcontrollers</li><li>LiDAR &amp; IMU</li><li>RFID &amp; ultrasonic sensors</li><li>ROS</li><li>FPGA</li></ul></div>
-        <div class="skill-group spot" data-reveal><h3><i>◧</i>CAD &amp; EDA</h3><ul class="chips"><li>Altium Designer</li><li>AutoCAD</li><li>Revit</li><li>SolidWorks</li><li>Onshape</li><li>Micro-Cap</li><li>Quartus Prime</li><li>3D printing</li></ul></div>
-        <div class="skill-group spot" data-reveal><h3><i>&lt;/&gt;</i>Programming</h3><ul class="chips"><li>C/C++</li><li>Python</li><li>MATLAB</li><li>Java</li><li>Arduino</li><li>Excel</li></ul></div>
-        <div class="skill-group spot" data-reveal><h3><i>⌁</i>Build &amp; test</h3><ul class="chips"><li>Soldering &amp; PCB assembly</li><li>Wiring &amp; harnessing</li><li>Oscilloscopes</li><li>Multimeters</li><li>Function generators</li><li>Bench testing</li><li>Root-cause troubleshooting</li></ul></div>
+        <div class="skill-group spot" data-reveal><h3><i>⚡</i>Power &amp; electrical design</h3><ul class="chips"><li data-in="eps">Load calculations</li><li data-in="eps">Cable sizing &amp; voltage drop</li><li data-in="eps">Single-line diagrams</li><li data-in="eps">Panel schedules</li><li data-in="eps">Lighting &amp; power layouts</li><li data-in="golf race">Power distribution boards</li><li data-in="golf">Trace-width sizing</li></ul></div>
+        <div class="skill-group spot" data-reveal><h3><i>⚙</i>Controls, robotics &amp; embedded</h3><ul class="chips"><li data-in="golf rc motor">PWM motor control</li><li data-in="motor">3-phase motor winding</li><li data-in="golf race rc robot">ESCs &amp; servos</li><li data-in="robot rc">DC motor drives</li><li data-in="robot golf rc motor">Microcontrollers</li><li data-in="race">LiDAR &amp; IMU</li><li data-in="robot">RFID &amp; ultrasonic sensors</li><li data-in="race">ROS</li><li data-in="fpga">FPGA</li></ul></div>
+        <div class="skill-group spot" data-reveal><h3><i>◧</i>CAD &amp; EDA</h3><ul class="chips"><li data-in="robot golf race gen">Altium Designer</li><li data-in="eps">AutoCAD</li><li data-in="eps">Revit</li><li data-in="rc">SolidWorks</li><li data-in="race">Onshape</li><li data-in="gen">Micro-Cap</li><li data-in="fpga">Quartus Prime</li><li data-in="motor race rc">3D printing</li></ul></div>
+        <div class="skill-group spot" data-reveal><h3><i>&lt;/&gt;</i>Programming</h3><ul class="chips"><li data-in="robot rc motor">C/C++</li><li data-in="rc robot">Python</li><li>MATLAB</li><li>Java</li><li data-in="robot rc motor">Arduino</li><li data-in="rc">Excel</li></ul></div>
+        <div class="skill-group spot" data-reveal><h3><i>⌁</i>Build &amp; test</h3><ul class="chips"><li data-in="robot gen">Soldering &amp; PCB assembly</li><li data-in="robot golf race rc">Wiring &amp; harnessing</li><li data-in="gen">Oscilloscopes</li><li data-in="robot motor">Multimeters</li><li>Function generators</li><li data-in="golf motor">Bench testing</li><li data-in="robot motor">Root-cause troubleshooting</li></ul></div>
+        <div class="skill-use" aria-live="polite"><p>Pick a skill to see where I used it.</p></div>
       </div>
     </div>
   </div>
@@ -323,7 +349,7 @@
     <div class="contact-card" data-reveal>
       <div class="contact-grid">
         <div>
-          <p class="label"><span class="num">05</span>Contact</p>
+          
           <h2>Let's build <span class="grad">something.</span></h2>
           <p class="lead">I'm looking for 12–16 month co-op and internship terms starting May 2027 in power and electrical design, controls, robotics, embedded systems or hardware test.</p>
           <div class="btns">
@@ -347,5 +373,6 @@
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="100"/><path d="M24 31V17M18 23l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/demos.js"></script>
 </body>
 </html>

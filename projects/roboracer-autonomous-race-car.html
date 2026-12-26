@@ -57,13 +57,30 @@
 </div>
 </section>
 <div class="wrap">
+  <div class="brief">
+    <div><h2>The problem</h2><p>A small race car carries motors that pull sharp current spikes right beside a computer and sensors that hate them.</p></div>
+    <div><h2>What I did</h2><p>Routed a power board with separate protected rails, connected the LiDAR and IMU, and printed low-slung sensor mounts.</p></div>
+    <div><h2>How it ended</h2><p>Still in progress. I joined the lab in September 2026 and the car is an active research platform.</p></div>
+  </div>
   <figure class="figure ds-hero"><div class="media"><svg viewBox="0 0 680 280" role="img" aria-label="Power distribution: battery feeds a custom board that separates protected actuator rails from an isolated logic rail"><defs><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--copper)"/></marker></defs><rect class="dg-box-cu" x="14" y="110" width="110" height="60" rx="6"/><text class="dg-t" x="69.0" y="137.0" text-anchor="middle">Battery</text><text class="dg-s" x="69.0" y="153.0" text-anchor="middle">drive pack</text><path class="dg-cu" d="M124 140 H160" marker-end="url(#ahb)"/><rect class="dg-box-cu" x="162" y="90" width="140" height="100" rx="6"/><text class="dg-t" x="232.0" y="137.0" text-anchor="middle">Custom PDB</text><text class="dg-s" x="232.0" y="153.0" text-anchor="middle">Altium Designer</text><path class="dg-cu" d="M302 115 H340 V58 H372" marker-end="url(#ahb)"/><path class="dg-cu" d="M340 115 V118 H372" marker-end="url(#ahb)"/><text class="dg-cu-t" x="372" y="22">protected actuator rails</text><rect class="dg-box" x="374" y="32" width="136" height="50" rx="6"/><text class="dg-t" x="442.0" y="54.0" text-anchor="middle">VESC</text><text class="dg-s" x="442.0" y="70.0" text-anchor="middle">motor controller</text><rect class="dg-box" x="374" y="94" width="136" height="50" rx="6"/><text class="dg-t" x="442.0" y="116.0" text-anchor="middle">Steering servos</text><text class="dg-s" x="442.0" y="132.0" text-anchor="middle">high torque</text><path class="dg-mask" d="M302 165 H340 V222 H372" marker-end="url(#ahb)"/><text class="dg-cu-t" x="372" y="190" style="fill:var(--mask)">isolated logic rail</text><rect class="dg-box-mask" x="374" y="198" width="136" height="50" rx="6"/><text class="dg-t" x="442.0" y="220.0" text-anchor="middle">Onboard computer</text><text class="dg-s" x="442.0" y="236.0" text-anchor="middle">SLAM</text><path class="dg-mask" d="M510 223 H540 V196 H556" marker-end="url(#ahb)"/><path class="dg-mask" d="M540 223 V250 H556" marker-end="url(#ahb)"/><rect class="dg-box-mask" x="558" y="176" width="108" height="40" rx="6"/><text class="dg-t" x="612.0" y="200.5" text-anchor="middle">2D LiDAR</text><rect class="dg-box-mask" x="558" y="230" width="108" height="40" rx="6"/><text class="dg-t" x="612.0" y="254.5" text-anchor="middle">IMU</text></svg></div><figcaption><b>Fig. 0</b><span>Power distribution concept: protected actuator rails kept apart from the logic rail that feeds the computer and sensors.</span></figcaption></figure>
   <div class="ds-body">
     <article class="prose">
-<section><h2><small>Board design</small>Power distribution</h2><p>I routed a custom power distribution board in <strong>Altium Designer</strong> that gives the VESC motor controller and the high-torque steering servos their own protected rails. The servos and drive motor pull sharp current spikes, so keeping them away from the logic rail protects the onboard computer and sensors from noise and brownouts.</p></section>
-<section><h2><small>Integration</small>Sensing for SLAM</h2><p>I interfaced the onboard computer with a <strong>2D LiDAR</strong> and an <strong>IMU</strong> so the car can build a map and localize itself in real time.</p></section>
-<section><h2><small>Packaging</small>Mechanical</h2><p>I modelled sensor mounts and enclosures in <strong>Onshape</strong> and 3D-printed them, placing heavy parts low to bring down the car's centre of gravity.</p></section>
-<section><h2><small>Field robot</small>Also in the lab: Clearpath Husky UGV</h2><p>I help a PhD researcher wire and modify the electrical hardware on a Clearpath Husky ground robot used for outdoor mapping. That covers power and sensor connections, checked against the platform's wiring before field testing, and hands-on setup support for other researchers in the lab.</p></section>
+<section><h2>Power distribution</h2><p>I routed a custom power distribution board in <strong>Altium Designer</strong> that gives the VESC motor controller and the high-torque steering servos their own protected rails. The servos and drive motor pull sharp current spikes, so keeping them away from the logic rail protects the onboard computer and sensors from noise and brownouts.</p>
+<ul><li><strong>Actuator side:</strong> the VESC and the steering servos, where current changes fast and often.</li><li><strong>Logic side:</strong> the onboard computer, LiDAR and IMU, which need a steady voltage more than they need current.</li><li><strong>Why it matters here:</strong> if the computer resets mid-corner, the car loses its map as well as its power.</li></ul></section>
+<section><h2>Sensing for SLAM</h2><p>I interfaced the onboard computer with a <strong>2D LiDAR</strong> and an <strong>IMU</strong> so the car can build a map and localize itself in real time.</p>
+<p>A LiDAR measures distance in one flat slice, hundreds of times around the car. One scan is only an outline of what is visible right now. SLAM lines up scan after scan to grow a map, and uses that same map to work out where the car is. The IMU fills in how the car turned and accelerated between scans.</p>
+<div class="demo" data-demo="lidar">
+  <div class="demo-head"><h3>Watch a map build up</h3><div><button class="demo-btn demo-play" type="button">Pause</button><button class="demo-btn demo-reset" type="button">Clear map</button></div></div>
+  <div class="demo-body">
+    <canvas aria-label="A car driving round a track while its LiDAR scan draws the walls"></canvas>
+    <div class="row-ctrls"><label class="check"><input type="checkbox" name="walls"> Show the real walls</label><label class="check"><input type="checkbox" name="noise"> Add sensor noise</label><span>Map points: <b data-c="pts">0</b></span></div>
+  </div>
+  <p class="demo-foot">A simulated scan on an invented track. It places points using the car's exact position, which is the part real SLAM has to estimate. Noise shows why that is hard.</p>
+</div>
+</section>
+<section><h2>Mechanical</h2><p>I modelled sensor mounts and enclosures in <strong>Onshape</strong> and 3D-printed them, placing heavy parts low to bring down the car's centre of gravity.</p>
+<p>A lower centre of gravity means less weight shifts to the outside wheels in a corner, so the car rolls less and all four tyres keep their grip.</p></section>
+<section><h2>Also in the lab: Clearpath Husky UGV</h2><p>I help a PhD researcher wire and modify the electrical hardware on a Clearpath Husky ground robot used for outdoor mapping. That covers power and sensor connections, checked against the platform's wiring before field testing, and hands-on setup support for other researchers in the lab.</p></section>
     </article>
     <aside class="ds-aside">
       <div class="spec"><h2>Key specifications</h2><dl><div class="row"><dt>Lab</dt><dd>Dr. Zaki Research Lab</dd></div><div class="row"><dt>Platform</dt><dd>1/10-scale autonomous vehicle</dd></div><div class="row"><dt>Board</dt><dd>Custom PDB, Altium Designer</dd></div><div class="row"><dt>Actuators</dt><dd>VESC motor controller, high-torque steering servos</dd></div><div class="row"><dt>Sensing</dt><dd>2D LiDAR + IMU for real-time SLAM</dd></div><div class="row"><dt>Mechanical</dt><dd>Onshape CAD, 3D-printed mounts</dd></div><div class="row"><dt>Status</dt><dd>In progress</dd></div></dl></div>
@@ -71,7 +88,7 @@
     </aside>
   </div>
   <nav class="pager" aria-label="More projects">
-    <a href="golf-cart-power-and-throttle.html"><span class="label">← Previous project</span><b>Golf Cart Power &amp; Throttle</b></a>
+    <a href="hospital-delivery-robot.html"><span class="label">← Previous project</span><b>Hospital Delivery Robot</b></a>
     <a class="next" href="wireless-rc-car.html"><span class="label">Next project →</span><b>Wireless RC Car</b></a>
   </nav>
 </div>
@@ -81,7 +98,7 @@
     <div class="contact-card" data-reveal>
       <div class="contact-grid">
         <div>
-          <p class="label"><span class="num">05</span>Contact</p>
+          
           <h2>Let's build <span class="grad">something.</span></h2>
           <p class="lead">I'm looking for 12–16 month co-op and internship terms starting May 2027 in power and electrical design, controls, robotics, embedded systems or hardware test.</p>
           <div class="btns">
@@ -105,5 +122,6 @@
 </footer>
 <a class="to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="21"/><circle class="ring" cx="24" cy="24" r="21" pathLength="100"/><path d="M24 31V17M18 23l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/demos.js"></script>
 </body>
 </html>

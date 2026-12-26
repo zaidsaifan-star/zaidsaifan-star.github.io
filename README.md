@@ -9,16 +9,18 @@ Static HTML/CSS/JS. No framework, no build step. Ready for **GitHub Pages**.
 
 | Section | What it shows |
 | --- | --- |
-| Hero | Animated circuit-board background with current pulses, typed role line, PCB "drawing" with title block |
-| At a glance | Count-up stats: 81.3 % Year 2 average, 15–20 A power board, 140 h internship, 6 projects |
+| Hero | Animated circuit-board background with current pulses, typed role line, live 3-phase motor model with title block |
+| At a glance | Count-up stats: 81.3 % Year 2 average, 15–20 A power board, 140 h internship, 7 projects |
 | What I do | Power & PCB design · Controls & robotics · Building electrical design |
-| Projects | 6 write-ups with category filters (PCB & Power, Robotics & Controls, Circuits & Logic) |
+| Projects | 7 write-ups in three groups (robots and vehicles, power and motors, circuits and logic), skill filters, and a side-by-side Compare view |
 | Experience | Scroll-linked timeline: Dr. Zaki Research Lab, Epsilon Engineers & Architects, Western Engineering AutoPilot |
-| Skills | Education card with grade gauges, grouped skill chips |
+| Skills | Education card with grade gauges, skill chips that show which projects used them |
 | Contact | Email (with copy button), phone, LinkedIn, résumé |
 
 Each project page reads like a datasheet: role, key-spec table, numbered figures with a full-size lightbox,
 wiring diagrams that draw themselves in, results and videos.
+Each opens with problem / what I did / how it ended, and has a demo to try: motor simulator and design calculator,
+trace-width calculator, differential-drive car (keyboard or gamepad), LiDAR map, robot safety rules, harmonics scope, state machine and Gray code.
 
 **Effects:** circuit-trace canvas that glows near the cursor, letter-by-letter name reveal, typed text,
 scroll-reveal with stagger, 3D card tilt, cursor spotlight on cards, magnetic buttons, scroll progress bar,
@@ -43,7 +45,7 @@ All links are relative, so the site works at either URL with no changes.
 
 - **Text and projects:** edit `index.html` and the pages in `projects/` directly.
 - **Colours and fonts:** design tokens are at the top of `assets/css/site.css` (dark theme in `:root`, light theme in `:root[data-theme="light"]`).
-- **Effects:** `assets/js/site.js`. The site still reads fine with JavaScript off.
+- **Effects:** `assets/js/site.js`. Demos: `assets/js/demos.js`, mounted on `data-demo` elements. The site still reads fine with JavaScript off.
 - **Résumé:** replace `assets/Zaid_Saifan_Resume.pdf` (keep the file name).
 - **Photos:** add `.webp` images to `assets/img/` (about 1600 px on the long side).
 - `tools/build.py` is the generator for the *previous* design. It no longer matches these pages; don't run it unless you port the new templates into it.
@@ -55,6 +57,7 @@ index.html                     Home page
 projects/*.html                One write-up per project
 assets/css/site.css            All styles (dark + light themes)
 assets/js/site.js              Effects and interactions
+assets/js/demos.js            Interactive demos, tabs, page contents, skill links
 assets/img/                    Project images
 assets/video/                  RC car demo videos
 assets/Zaid_Saifan_Resume.pdf  Résumé linked from every page
