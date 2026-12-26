@@ -52,7 +52,7 @@
       <h1>3-Phase Brushless Motor, Built From Scratch</h1>
       <p class="lede">A 12-slot, 14-pole BLDC motor that our team of two designed, 3D-printed, wound by hand and debugged on the bench. It turned under Arduino drive. It would not start on the course's sensorless ESC, and working out why taught me the most.</p>
     </div>
-    <div class="ds-role"><span class="label">My role</span><b>Design, winding and bench test, in a team of two</b><div style="margin-top:.9rem"><ul class="tags"><li>Motor winding</li><li>Arduino C++</li><li>L298N</li><li>3D printing</li><li>Fault finding</li></ul></div></div>
+    <div class="ds-role"><span class="label">My role</span><b>Design, winding and bench test, in a team of two</b><div style="margin-top:.9rem"><ul class="tags"><li>Motor winding</li><li>Arduino C++</li><li>L298N</li><li>SolidWorks</li><li>3D printing</li><li>Fault finding</li></ul></div></div>
   </div>
 </div>
 </section>
@@ -117,7 +117,7 @@
 </tbody></table></div></section>
 
 <section><h2>Six versions, two real motors</h2>
-<p>The parts were modelled in CadQuery, a Python CAD library, so a caliper measurement could change one number and regenerate everything. A small printed coupon tested each press fit before we committed to a full print.</p>
+<p>The parts were all modelled in SolidWorks. A small printed coupon tested each press fit before we committed to a full print.</p>
 <div class="table-wrap"><table class="data"><thead><tr><th>Version</th><th>What changed</th><th>What it still got wrong</th></tr></thead><tbody>
 <tr><th>v1</th><td>First outrunner, round shaft</td><td>Assumed sizes, and nothing locked the shaft</td></tr>
 <tr><th>v2</th><td>80 mm rotor, D-shaped bore, shaft collar</td><td>Magnet size still assumed, fits untested</td></tr>
@@ -184,7 +184,7 @@ void writePhases(uint8_t i) {
 <li><strong>Use Hall sensors</strong>, so starting doesn't depend on back-EMF at all.</li></ul></section>
     </article>
     <aside class="ds-aside">
-      <div class="spec"><h2>Key specifications</h2><dl><div class="row"><dt>Type</dt><dd>Radial-flux inrunner BLDC, 3-phase</dd></div><div class="row"><dt>Slots, poles</dt><dd>12 slots, 14 poles</dd></div><div class="row"><dt>Winding</dt><dd>DLRK, 20 turns per tooth, wye</dd></div><div class="row"><dt>Rated for</dt><dd>12 V, 2.5 A, 30 W, 2000 rpm (design values)</dd></div><div class="row"><dt>Magnets</dt><dd>14 × N35, 4.5 × 4.5 × 19 mm</dd></div><div class="row"><dt>Size</dt><dd>71.2 mm × 32.8 mm</dd></div><div class="row"><dt>Printed in</dt><dd>PLA, Bambu Lab H2D</dd></div><div class="row"><dt>Bench drive</dt><dd>Arduino Uno + L298N</dd></div><div class="row"><dt>Team</dt><dd>Two students</dd></div></dl></div>
+      <div class="spec"><h2>Key specifications</h2><dl><div class="row"><dt>Type</dt><dd>Radial-flux inrunner BLDC, 3-phase</dd></div><div class="row"><dt>Slots, poles</dt><dd>12 slots, 14 poles</dd></div><div class="row"><dt>Winding</dt><dd>DLRK, 20 turns per tooth, wye</dd></div><div class="row"><dt>Rated for</dt><dd>12 V, 2.5 A, 30 W, 2000 rpm (design values)</dd></div><div class="row"><dt>Magnets</dt><dd>14 × N35, 4.5 × 4.5 × 19 mm</dd></div><div class="row"><dt>Size</dt><dd>71.2 mm × 32.8 mm</dd></div><div class="row"><dt>CAD</dt><dd>SolidWorks</dd></div><div class="row"><dt>Printed in</dt><dd>PLA, Bambu Lab H2D</dd></div><div class="row"><dt>Bench drive</dt><dd>Arduino Uno + L298N</dd></div><div class="row"><dt>Team</dt><dd>Two students</dd></div></dl></div>
       <a class="btn btn--ghost" href="../assets/Zaid_Saifan_Resume.pdf" target="_blank" rel="noopener" style="justify-content:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>View my résumé</a>
     </aside>
   </div>
