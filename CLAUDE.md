@@ -64,7 +64,7 @@ Concept: a powered-up circuit board — midnight solder-mask background, copper 
 - B.E.Sc. Electrical Engineering, Western University, expected April 2029. Year 2 avg 81.3% (cumulative average deliberately not shown), Dean's Honor List 2025–26. Available for 12–16 month co-op from May 2027.
 - Email zaid.saifan06@gmail.com · Phone (905) 617-1304 · LinkedIn https://www.linkedin.com/in/zaid-saifan-0b369b356
 - Experience: Dr. Zaki Research Lab (Undergrad RA, Sep 2026–present: Roboracer PDB, LiDAR/IMU SLAM, Clearpath Husky wiring); Epsilon Engineers & Architects, Amman (EE Intern, Jun–Jul 2026, 140 h: load calcs, cable sizing, AutoCAD/Revit drawings); Western Engineering AutoPilot (Oct 2025–present: PWM throttle control, golf cart PDB co-design, RC car).
-- BLDC motor (Group 27, team of four, Nov–Dec 2026): 12 V, 2.5 A, 30 W, 2000 rpm, 0.143 N·m are DESIGN values, never measured. It turned on the bench with Arduino + L298N; the sensorless ESC did not start it. Do not publish the course PDFs or student numbers.
+- BLDC motor (Group 27, Nov–Dec 2026; built by a team of TWO per Zaid 2026-12-26, though the résumé PDF still says 4): 12 V, 2.5 A, 30 W, 2000 rpm, 0.143 N·m are DESIGN values, never measured. It turned on the bench with Arduino + L298N; the sensorless ESC did not start it. Do not publish the course PDFs or student numbers.
 - Golf cart PDB was co-designed with teammate **Abdelrahman** (board silkscreen: "Zaid & Abdelrahman"). Keep the "co-design / contributed" wording.
 
 ## Open items to ask Zaid about

@@ -28,7 +28,7 @@
 | Project | Highlights |
 | --- | --- |
 | [Hospital Autonomous Secure Delivery Robot](https://zaidsaifan-star.github.io/projects/hospital-delivery-robot.html) | Altium PCB shield, 5 sensors + 4 actuator systems, RFID-locked cargo, 45 min runtime |
-| [3-Phase Brushless Motor](https://zaidsaifan-star.github.io/projects/bldc-motor.html) | 12-slot, 14-pole BLDC, hand wound and 3D printed in a team of four, four faults traced on the bench |
+| [3-Phase Brushless Motor](https://zaidsaifan-star.github.io/projects/bldc-motor.html) | 12-slot, 14-pole BLDC, hand wound and 3D printed in a team of two, four faults traced on the bench |
 | [Autonomous Golf Cart: Power & Throttle](https://zaidsaifan-star.github.io/projects/golf-cart-power-and-throttle.html) | 2-layer 2 oz Cu PDB, 15–20 A, IPC-2221 sizing, PWM ESC throttle |
 | [Roboracer 1/10-Scale Race Car](https://zaidsaifan-star.github.io/projects/roboracer-autonomous-race-car.html) | Isolated actuator/logic rails, 2D LiDAR + IMU for SLAM |
 | [Wireless RC Car](https://zaidsaifan-star.github.io/projects/wireless-rc-car.html) | Electronic differential, PS5 control, Arduino C++, SolidWorks chassis |
