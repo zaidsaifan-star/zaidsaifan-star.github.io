@@ -61,15 +61,14 @@ Concept: a powered-up circuit board — midnight solder-mask background, copper 
 
 ## Facts (source: Zaid's résumés — don't invent numbers)
 
-- B.E.Sc. Electrical Engineering, Western University, expected April 2029. Year 2 avg 81.3% (cumulative average deliberately not shown), Dean's Honor List 2025–26. Available for 12–16 month co-op from May 2027.
+- B.E.Sc. Electrical Engineering, Western University, expected April 2029. Year 2 avg 81.3%, Dean's Honor List 2025–26. Available for 12–16 month co-op from May 2027.
 - Email zaid.saifan06@gmail.com · Phone (905) 617-1304 · LinkedIn https://www.linkedin.com/in/zaid-saifan-0b369b356
 - Experience: Dr. Zaki Research Lab (Undergrad RA, Sep 2026–present: Roboracer PDB, LiDAR/IMU SLAM, Clearpath Husky wiring); Epsilon Engineers & Architects, Amman (EE Intern, Jun–Jul 2026, 140 h: load calcs, cable sizing, AutoCAD/Revit drawings); Western Engineering AutoPilot (Oct 2025–present: PWM throttle control, golf cart PDB co-design, RC car).
-- BLDC motor (Group 27, Nov–Dec 2026; built by a team of TWO per Zaid 2026-12-26; site résumé PDF updated to match; CAD was SolidWorks per Zaid 2026-12-26, course report says CadQuery): 12 V, 2.5 A, 30 W, 2000 rpm, 0.143 N·m are DESIGN values, never measured. It turned on the bench with Arduino + L298N; the sensorless ESC did not start it. Do not publish the course PDFs or student numbers.
+- BLDC motor (Nov–Dec 2026, team of two, CAD in SolidWorks): 12 V, 2.5 A, 30 W, 2000 rpm, 0.143 N·m are DESIGN values, never measured. It turned on the bench with Arduino + L298N; the sensorless ESC did not start it.
 - Golf cart PDB was co-designed with teammate **Abdelrahman** (board silkscreen: "Zaid & Abdelrahman"). Keep the "co-design / contributed" wording.
 
 ## Open items to ask Zaid about
 
-1. Confirmed by Zaid (2026-12-26): RC car battery is 11.1 V 3S; he built the FPGA and function generator projects himself; the hospital robot drove from the PS5 controller over Bluetooth.
 3. **Headshot:** the redesign has no photo slot. If Zaid wants one, add it to the hero (e.g. inside `.status` row) as `assets/img/zaid.jpg`.
 4. **Roboracer photos:** that page still uses a drawn SVG diagram. Add photos when he has them.
 5. Optional: a social preview image (`og:image`) once the final URL is known.
