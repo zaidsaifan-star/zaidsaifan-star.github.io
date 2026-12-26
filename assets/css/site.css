@@ -792,3 +792,4 @@ button.zoom:focus-visible { outline: 2px solid var(--copper); outline-offset: 2p
 :root[data-theme="light"] .proj-badge { color: #fff; }
 @media (max-width: 480px) { .motor-side { grid-template-columns: 6.5rem minmax(0, 1fr); } }
 .float-chip.c3 { bottom: -2rem; }
+.gauge--text { align-content: center; gap: .5rem; text-align: center; } .gauge--text strong { font: 700 1.25rem/1.2 var(--f-display); }
